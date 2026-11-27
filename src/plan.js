@@ -373,6 +373,7 @@ function grade(){
   if (r>=PASS && typeof confetti==="function") confetti();
   const res=document.getElementById('qRes'); res.style.display='block'; res.className='card result '+(r>=PASS?'good':'bad');
   res.innerHTML = `<div class="stat">${ok}/${tot} · ${Math.round(r*100)}%</div><div style="margin-top:6px">${r>=PASS?'🎉 Đạt rồi! Giương buồm sang ngày tiếp theo nào.':`Chưa đạt ${PASS*100}%. Xem lại các câu màu đỏ rồi bấm “Làm lại”.`}</div>${r>=PASS&&CUR<84?`<button class="btn pri" style="margin-top:10px" data-go2="${CUR+1}">Sang ngày ${CUR+1} →</button>`:''}`;
+  if (r>=PASS && typeof mascotImg==='function') res.insertAdjacentHTML('afterbegin', `<div style="float:right;margin-left:10px">${mascotImg(['bin','may','song'][CUR%3], 70)}</div>`);
   const g2=res.querySelector('[data-go2]'); if (g2) g2.onclick=()=>openDay(CUR+1);
   res.scrollIntoView({behavior:'smooth',block:'center'});
   renderPlan(true); renderToday(); renderStats(); renderL1();
