@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình Aptis B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface-2:#f0ede6; --ink:#1d2421; --muted:#5d6762; --line:#e2ddd2;
+  --brand:#0f6b5c; --brand-ink:#ffffff; --brand-soft:#dcefe9; --accent:#d9822b; --accent-soft:#fbead6;
+  --c-core:#6b4fbb; --c-lis:#1f7a8c; --c-read:#3b7d3a; --c-write:#c0592b; --c-speak:#b03a6e; --c-rev:#6b6b6b;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.05); --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121615; --surface:#1b201f; --surface-2:#232a28; --ink:#e8ece9; --muted:#9aa5a0; --line:#2f3835;
+  --brand:#3fb59e; --brand-ink:#0b1412; --brand-soft:#1d3631; --accent:#f0a35a; --accent-soft:#3a2b1b;
+  --c-core:#a48ff0; --c-lis:#5cc2d6; --c-read:#7cc77a; --c-write:#f08a5d; --c-speak:#ec7bb0; --c-rev:#a5a5a5;
+  --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#121615; --surface:#1b201f; --surface-2:#232a28; --ink:#e8ece9; --muted:#9aa5a0; --line:#2f3835;
+  --brand:#3fb59e; --brand-ink:#0b1412; --brand-soft:#1d3631; --accent:#f0a35a; --accent-soft:#3a2b1b;
+  --c-core:#a48ff0; --c-lis:#5cc2d6; --c-read:#7cc77a; --c-write:#f08a5d; --c-speak:#ec7bb0; --c-rev:#a5a5a5;
+  --shadow:none;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px;white-space:nowrap}
+.logo b{color:var(--brand)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:var(--brand-soft);color:var(--brand)}
+@media (max-width:640px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:6px}.logo{flex:1}nav.tabs{order:3;flex-basis:100%}}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;flex:none}
+main{padding:28px 0 80px}
+section.view{display:none} section.view.on{display:block}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
+h2{font-size:22px;letter-spacing:-.02em;margin:32px 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p.lead{color:var(--muted);font-size:16px;max-width:680px;margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.muted{color:var(--muted)} .small{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.tag-core{color:var(--c-core)}.tag-lis{color:var(--c-lis)}.tag-read{color:var(--c-read)}.tag-write{color:var(--c-write)}.tag-speak{color:var(--c-speak)}.tag-rev{color:var(--c-rev)}
+.bg-core{background:var(--c-core)}.bg-lis{background:var(--c-lis)}.bg-read{background:var(--c-read)}.bg-write{background:var(--c-write)}.bg-speak{background:var(--c-speak)}.bg-rev{background:var(--c-rev)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:stretch}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.stat{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .4s}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+input[type=date],input[type=search],select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{min-height:200px;resize:vertical;line-height:1.6}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* phases */
+.phase{border-left:4px solid var(--brand);padding-left:14px;margin-top:28px}
+.phase.p2{border-color:var(--accent)} .phase.p3{border-color:var(--c-speak)}
+.phase h2{margin:0 0 4px}
+.weeks{display:grid;gap:10px;margin-top:14px}
+details.week{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+details.week>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+details.week>summary::-webkit-details-marker{display:none}
+.wnum{width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-size:15px}
+details.week.now .wnum{background:var(--brand);color:var(--brand-ink)}
+.wprog{font-size:13px;font-weight:700;color:var(--muted);text-align:right;min-width:52px}
+.wbody{padding:0 16px 16px;border-top:1px solid var(--line)}
+.goal{background:var(--brand-soft);color:var(--ink);border-radius:10px;padding:10px 12px;margin:14px 0;font-size:14px}
+.days{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.day.today{outline:2px solid var(--accent);outline-offset:-1px}
+.day h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.task{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:13.5px;line-height:1.45;cursor:pointer}
+.task input{margin-top:3px;accent-color:var(--brand);width:16px;height:16px;flex:none}
+.task.done span{color:var(--muted);text-decoration:line-through}
+.task em{font-style:normal;font-size:11px;font-weight:700;margin-right:4px}
+/* exam table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+/* prompts */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.pr{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.pr>summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;list-style:none}
+details.pr>summary::-webkit-details-marker{display:none}
+.star{color:var(--accent)}
+.prbody{padding:0 14px 14px;font-size:14px;white-space:pre-wrap;border-top:1px solid var(--line)}
+.prbody .ph{display:block;font-weight:700;color:var(--brand);margin-top:10px}
+.prbody .pv{display:block;font-weight:800;color:var(--accent);margin-top:14px}
+.donebox{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.tpl{white-space:pre-wrap;font-size:14px;background:var(--surface-2);border-radius:10px;padding:12px;margin:8px 0 0}
+.counter{font-weight:800;font-size:20px}
+.ok{color:var(--c-read)} .warn{color:var(--accent)}
+.timer{font-variant-numeric:tabular-nums;font-size:40px;font-weight:800;letter-spacing:-.02em}
+ul.clean{margin:6px 0 0;padding-left:18px} ul.clean li{margin:3px 0}
+.note{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.btn.sm{padding:5px 11px;font-size:13px}
+.pill.pass{background:var(--brand-soft);color:var(--brand)} .pill.fail{background:var(--accent-soft);color:var(--accent)}
+.day .dtitle{font-weight:700;font-size:14px;line-height:1.35;min-height:38px}
+.day .dtags{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.day.rv{background:var(--surface-2)}
+h2.sec{display:flex;align-items:center;gap:10px}
+h2.sec span{width:30px;height:30px;border-radius:9px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:15px;flex:none}
+.task.step{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.task.step:last-child{border-bottom:0}
+.lesson p{margin:0 0 10px} .lesson ul{margin:0 0 10px}
+.lesson p.ex{background:var(--surface-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;font-style:italic}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}
+.vr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.vr .vm{color:var(--muted);margin-left:auto;text-align:right}
+.vt.hide .vm{filter:blur(5px)}
+.spk{border:0;background:var(--surface-2);border-radius:8px;cursor:pointer;padding:3px 6px;font-size:13px;flex:none}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.q.good{border-color:var(--c-read);box-shadow:inset 4px 0 0 var(--c-read)} .q.bad{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.qn{width:24px;height:24px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-weight:800}
+.qq{margin:6px 0;font-weight:500}
+.opts{display:grid;gap:6px;margin-top:6px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px}
+.opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.opt input{margin-top:4px;accent-color:var(--brand)}
+input.gap{width:150px;display:inline-block;padding:4px 8px;margin:0 4px;border-radius:8px}
+input.full{margin-top:6px} input.num{width:90px}
+.ord{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:14px}
+.ord select{width:64px;flex:none;padding:6px}
+.q textarea{min-height:130px;margin-top:8px}
+.tpl.ctx{font-size:13px;max-height:220px;overflow:auto}
+.fb{margin-top:8px;font-size:14px}
+.fb:empty{display:none}
+.timer.sm{font-size:22px}
+.result.good{border-color:var(--c-read)} .result.bad{border-color:var(--accent)}
+.l1{padding:10px 0;border-bottom:1px solid var(--line)} .l1:last-child{border-bottom:0}
+.l1q{display:flex;gap:8px;align-items:center;font-weight:600;flex-wrap:wrap}
+.l1o{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0 32px;font-size:14px;color:var(--muted)}
+.l1o .ok{color:var(--c-read);font-weight:700}
+.hideans .l1o .ok{color:var(--muted);font-weight:400}
+.l2s{font-size:14px;margin:6px 0;line-height:1.55} .l2a{margin-top:10px;font-size:14px} .l2a .ans{color:var(--c-read)} .hideans .l2a .ans{visibility:hidden} .hideans .l1o .ok{visibility:hidden}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">Aptis <b>B2</b> · 90 ngày</div>
+  <nav class="tabs" id="tabs">
+    <button data-v="today" class="on">Hôm nay</button>
+    <button data-v="plan">Lộ trình 12 tuần</button>
+    <button data-v="l1">Listening</button>
+    <button data-v="write">Đề Viết</button>
+    <button data-v="speak">Nói</button>
+    <button data-v="tips">Ghi chú tài liệu</button>
+  </nav>
+  <button class="theme" id="themeBtn" title="Đổi giao diện sáng/tối">◐</button>
+</div></header>
+
+<main class="wrap">
+
+<!-- TODAY -->
+<section class="view on" id="v-today">
+  <div class="hero">
+    <div class="card">
+      <span class="pill">Từ con số 0 → Aptis B2 trong 12 tuần</span>
+      <h1 style="margin-top:12px" id="todayTitle">Bắt đầu hành trình</h1>
+      <p class="lead" id="todaySub">Chọn ngày bắt đầu học, trang sẽ tự tính hôm nay bạn đang ở tuần nào, ngày nào và việc cần làm.</p>
+      <div class="row" style="align-items:flex-end">
+        <div style="flex:1;min-width:180px"><label class="f" for="startDate">Ngày bắt đầu</label><input type="date" id="startDate"></div>
+        <div style="flex:1;min-width:180px"><label class="f" for="examDate">Ngày thi dự kiến</label><input type="date" id="examDate"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="muted small" style="font-weight:600">Tiến độ tổng</div>
+      <div class="row" style="justify-content:space-between;margin:8px 0 10px"><div class="stat" id="pctAll">0%</div><div class="muted small" id="cntAll"></div></div>
+      <div class="bar"><i id="barAll" style="width:0"></i></div>
+      <div class="grid g3" style="grid-template-columns:1fr 1fr;margin-top:16px;gap:10px">
+        <div><div class="muted small">Đếm ngược ngày thi</div><div class="stat" style="font-size:24px" id="countdown">–</div></div>
+        <div><div class="muted small">Chuỗi ngày học</div><div class="stat" style="font-size:24px" id="streak">0</div></div>
+      </div>
+    </div>
+  </div>
+  <h2 id="todayHead">Việc hôm nay</h2>
+  <div id="todayBox"></div>
+  <h2>Mỗi ngày học gồm gì?</h2>
+  <div class="grid g5">
+    <div class="card"><span class="pill"><i class="dot bg-lis"></i>Listening Part 1</span><h3 style="margin-top:8px">Ngân hàng đề</h3><div class="small muted">Tuần 1–8 học dần các câu mới, tuần 9–12 ôn lại ngẫu nhiên.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-lis"></i>Nghe / <i class="dot bg-read"></i>Đọc</span><h3 style="margin-top:8px">File của cô</h3><div class="small muted">Listening Update, Listening Trọng Điểm và Reading Update, kèm ô tự chấm.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-speak"></i>Speaking Part 1</span><h3 style="margin-top:8px">17 câu + bài mẫu</h3><div class="small muted">Mỗi ngày 1 câu mới trong 3 tuần đầu, sau đó ôn ngẫu nhiên.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-write"></i>Writing</span><h3 style="margin-top:8px">38 đề, 16 trọng điểm</h3><div class="small muted">Part 1–2 → Part 3 → Part 4 → cả 4 part các đề trọng điểm.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-rev"></i>Cuối mỗi ngày</span><h3 style="margin-top:8px">Bài test</h3><div class="small muted">Câu hỏi lấy từ chính tài liệu. Cần đạt ≥ 80%.</div></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="view" id="v-plan">
+  <h1>Lộ trình 12 tuần</h1>
+  <p class="lead">Toàn bộ nội dung lấy từ tài liệu bạn cung cấp: ngân hàng Listening Part 1, Speaking Part 1 Real Tests, Tổng hợp đề Viết (16 đề trọng điểm) và các file Listening/Reading của cô. Tích vào từng việc khi làm xong, tiến độ được lưu trên trình duyệt này.</p>
+  <div class="row" style="margin-bottom:6px">
+    <button class="btn" id="expandAll">Mở tất cả tuần</button>
+    <button class="btn" id="collapseAll">Thu gọn</button>
+    <button class="btn" id="resetAll">Xoá tiến độ</button>
+  </div>
+  <div id="planBox"></div>
+</section>
+
+<!-- LISTENING P1 BANK -->
+<section class="view" id="v-l1">
+  <h1>Listening: ngân hàng đề</h1>
+  <h2 style="margin-top:4px">Luyện Part 1 + Part 4 trên trang 17 đề (online)</h2>
+  <p class="lead">Trang <b>Ôn luyện Aptis Listening</b> (tác giả @hoangkien) dùng để luyện <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Trang này chỉ liên kết tới đó, không sao chép nội dung. Trong lộ trình, từ ngày 22 mỗi tuần làm Part 1 + Part 4 của 2 đề. Ghi số câu đúng từng part vào bảng dưới, hoặc vào ô tự chấm trong bài test của ngày đó.</p>
+  <div class="card"><div class="row" style="justify-content:space-between"><a class="btn pri" href="https://hoangkienaptispro.netlify.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Mở trang 17 đề ↗</a><span class="small muted" id="webStat"></span></div>
+  <div class="tablewrap" id="webList" style="margin-top:10px"></div></div>
+  <h2 style="margin-top:4px">Part 1 (câu 1–13)</h2>
+  <p class="lead">Theo tài liệu: Listening Part 1 có 13 câu trắc nghiệm 3 đáp án; bộ đề tổng hợp khoảng 150 câu, đề thi thật nhặt ra 13 câu trong số đó. Trang có <b>216 câu</b> bạn đã gửi (146 câu bộ 1 + 70 câu bộ 2), kèm đáp án. Trong lộ trình, tuần 1–8 mỗi ngày học vài câu mới, tuần 9–12 ôn ngẫu nhiên.</p>
+  <div class="card">
+    <div class="row"><button class="btn pri" id="l1Start">Luyện 13 câu ngẫu nhiên</button><button class="btn" id="l1StartW">Luyện các câu từng sai</button><button class="btn" id="l1Hide">Ẩn/hiện đáp án</button>
+      <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="l1Wrong">Chỉ hiện câu đang sai</label></div>
+    <div class="row" style="margin-top:10px"><input type="search" id="l1Search" placeholder="Tìm câu hỏi: train, meeting, room…" style="flex:1;min-width:200px"><span class="small muted" id="l1Stat"></span></div>
+  </div>
+  <div id="l1Prac" style="margin-top:14px"></div>
+  <h3 style="margin-top:18px">Toàn bộ câu hỏi Part 1</h3>
+  <div class="card" id="l1List"></div>
+  <h2>Part 2 (câu 14)</h2>
+  <p class="lead">Theo tài liệu: bạn sẽ nghe 4 đoạn quan điểm độc thoại của 4 người, rồi chọn quan điểm thích hợp cho từng người. Trang có <b>12 chủ đề</b> kèm lời thoại và đáp án. Trong lộ trình, mỗi tuần học 1 chủ đề.</p>
+  <div class="card"><div class="row"><button class="btn pri" id="l2Start">Luyện 1 chủ đề ngẫu nhiên</button><button class="btn" id="l2Hide">Ẩn/hiện đáp án</button></div></div>
+  <div id="l2Prac" style="margin-top:14px"></div>
+  <div class="grid" id="l2List" style="gap:8px;margin-top:14px"></div>
+  <h2>Part 3 (câu 15)</h2>
+  <p class="lead">Theo tài liệu: bạn nghe một người đàn ông và một người phụ nữ thảo luận về một chủ đề, rồi xác định ai bày tỏ quan điểm nào (Man / Woman / Both). Trang có <b>10 chủ đề</b> kèm hội thoại và đáp án. Trong lộ trình, tuần 1–10 mỗi tuần học 1 chủ đề.</p>
+  <div class="card"><div class="row"><button class="btn pri" id="l3Start">Luyện 1 chủ đề ngẫu nhiên</button><button class="btn" id="l3Hide">Ẩn/hiện đáp án</button></div></div>
+  <div id="l3Prac" style="margin-top:14px"></div>
+  <div class="grid" id="l3List" style="gap:8px;margin-top:14px"></div>
+  <h2>Part 4 (câu 16–17)</h2>
+  <h3 style="margin-top:10px">Part 4 · bộ đáp án theo topic (23 topic)</h3>
+  <p class="lead">Theo tài liệu: mỗi topic có 2 đáp án của 2 câu trắc nghiệm trong đề thi. Dịch kĩ sang tiếng Việt để ghi nhớ, đi thi khoanh theo như vậy. Trang có <b>23 topic</b>, luyện ở dạng trắc nghiệm: vì tài liệu chỉ có đáp án đúng, 2 phương án sai lấy từ đáp án của các topic khác trong cùng tài liệu.</p>
+  <div class="card"><div class="row"><button class="btn pri" id="l4Start">Luyện 5 topic ngẫu nhiên</button><button class="btn" id="l4Hide">Ẩn/hiện đáp án</button></div></div>
+  <div id="l4Prac" style="margin-top:14px"></div>
+  <div class="card" id="l4List" style="margin-top:14px"></div>
+  <h3 style="margin-top:22px">Part 4 · dạng trắc nghiệm (34 topic)</h3>
+  <p class="muted">Mỗi topic có 2 câu hỏi, mỗi câu 3 phương án; đáp án đúng theo tài liệu được tô xanh. Trong lộ trình, từ tuần 2 mỗi tuần học khoảng 3 topic.</p>
+  <div class="card"><div class="row"><button class="btn pri" id="l4bStart">Luyện 5 topic ngẫu nhiên</button><button class="btn" id="l4bHide">Ẩn/hiện đáp án</button></div></div>
+  <div id="l4bPrac" style="margin-top:14px"></div>
+  <div class="grid" id="l4bList" style="gap:8px;margin-top:14px"></div>
+</section>
+
+<!-- DAY LESSON -->
+<section class="view" id="v-day">
+  <div id="dayBox"></div>
+</section>
+
+<!-- WRITING -->
+<section class="view" id="v-write">
+  <h1>Ngân hàng đề Viết</h1>
+  <p class="lead">Toàn bộ đề từ bộ "Tổng hợp đề Viết". Các đề có <span class="star">★</span> nằm trong danh sách "Khoanh vùng trọng điểm" và được xếp lên đầu. Danh sách trọng điểm được cập nhật liên tục, nên nhớ đối chiếu lại link tổng trước khi thi.</p>
+  <h2>Bàn luyện viết</h2>
+  <div class="card">
+    <div class="row">
+      <div style="flex:1;min-width:200px"><label class="f" for="wPart">Dạng bài</label>
+        <select id="wPart">
+          <option value="1,5">Part 1: câu trả lời ngắn (1–5 từ)</option>
+          <option value="20,30">Part 2: điền form (20–30 từ)</option>
+          <option value="30,40">Part 3: trả lời chat (30–40 từ)</option>
+          <option value="40,50">Part 4.1: email cho bạn (~50 từ)</option>
+          <option value="120,150" selected>Part 4.2: email trang trọng (120–150 từ)</option>
+        </select></div>
+      <div><label class="f">Bấm giờ (50 phút cả bài)</label><div class="row"><span class="counter" id="wTimer" style="font-variant-numeric:tabular-nums">50:00</span><button class="btn" id="wStart">Bắt đầu</button><button class="btn" id="wReset">Đặt lại</button></div></div>
+    </div>
+    <textarea id="wText" style="margin-top:12px" placeholder="Viết bài ở đây… Bản nháp được lưu tự động trên trình duyệt này."></textarea>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><div><span class="counter" id="wCount">0</span> <span class="muted">từ</span> <span id="wHint" class="small"></span></div></div>
+  </div>
+  <h2>Đề (<span id="pCount"></span>)</h2>
+  <div class="row" style="margin-bottom:12px">
+    <div class="chips" id="pFilter">
+      <button class="chip on" data-f="all">Tất cả</button>
+      <button class="chip" data-f="prio">★ Trọng điểm</button>
+      <button class="chip" data-f="todo">Chưa luyện</button>
+    </div>
+    <div style="flex:1;min-width:200px"><input type="search" id="pSearch" placeholder="Tìm đề: music, library, volunteer…"></div>
+  </div>
+  <div class="grid" id="promptBox" style="gap:8px"></div>
+</section>
+
+<!-- SPEAKING -->
+<section class="view" id="v-speak">
+  <h1>Luyện Nói</h1>
+  <p class="lead">17 câu hỏi Speaking Part 1 kèm bài mẫu từ tài liệu “Speaking Part 1 – Real Tests”.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Đồng hồ luyện nói</h3>
+      <div class="chips" id="sMode" style="margin:8px 0 12px">
+        <button class="chip on" data-t="0,30">P1 · 30s</button>
+      </div>
+      <div class="muted small" id="sPhase">Sẵn sàng</div>
+      <div class="timer" id="sTimer">0:30</div>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="sStart">Bắt đầu</button><button class="btn" id="sStop">Dừng</button><button class="btn" id="sRand">Câu hỏi ngẫu nhiên (P1)</button></div>
+      <div class="tpl" id="sQ" style="display:none"></div>
+    </div>
+  </div>
+  <h2>Speaking Part 1: câu hỏi thật và bài mẫu</h2>
+  <div class="grid" id="speakBox" style="gap:8px"></div>
+</section>
+
+<!-- TIPS -->
+<section class="view" id="v-tips">
+  <h1>Ghi chú trong tài liệu</h1>
+  <div class="grid g2" id="tipsBox"></div>
+</section>
+</main>
+<footer>Lộ trình tự học dựa trên tài liệu ôn thi Aptis bạn cung cấp. Tiến độ và bản nháp chỉ lưu trên trình duyệt của bạn.</footer>
+
+<script>
+const PROMPTS = /*__PROMPTS__*/[];
+const SPEAK1 = /*__SPEAK1__*/[];
+const PRIORITY = /*__PRIORITY__*/[];
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('aptisb2:'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('aptisb2:'+k, JSON.stringify(v)); }catch(e){} }
+};
+let done = store.get('done', {});
+const saveDone = () => store.set('done', done);
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const th = store.get('theme', null); if (th) root.dataset.theme = th;
+document.getElementById('themeBtn').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
+};
+
+/* ---------- tabs ---------- */
+const tabs = document.getElementById('tabs');
+function show(v){
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  store.set('tab', v); scrollTo({top:0});
+}
+tabs.onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); };
+
+/*__PLANJS__*/
+
+/* ---------- writing practice ---------- */
+const wText=document.getElementById('wText'), wPart=document.getElementById('wPart'), wCount=document.getElementById('wCount'), wHint=document.getElementById('wHint');
+wText.value = store.get('draft',''); wPart.value = store.get('wpart', wPart.value);
+function countW(){ const n=(wText.value.trim().match(/[\p{L}\p{N}'’-]+/gu)||[]).length; const [lo,hi]=wPart.value.split(',').map(Number);
+  wCount.textContent=n; wCount.className='counter '+(n>=lo&&n<=hi?'ok':n>hi?'warn':'');
+  wHint.textContent = n<lo?`· cần thêm ${lo-n} từ`: n>hi?`· vượt ${n-hi} từ`:'· đạt yêu cầu ✓'; wHint.className='small '+(n>=lo&&n<=hi?'ok':'muted'); }
+wText.oninput=()=>{ store.set('draft', wText.value); countW(); };
+wPart.onchange=()=>{ store.set('wpart', wPart.value); countW(); }; countW();
+let wSec=3000, wInt=null; const wT=document.getElementById('wTimer'), wS=document.getElementById('wStart');
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+wS.onclick=()=>{ if(wInt){clearInterval(wInt);wInt=null;wS.textContent='Tiếp tục';return;} wS.textContent='Tạm dừng'; wInt=setInterval(()=>{wSec=Math.max(0,wSec-1);wT.textContent=mmss(wSec);if(!wSec){clearInterval(wInt);wInt=null;wS.textContent='Bắt đầu';}},1000); };
+document.getElementById('wReset').onclick=()=>{ clearInterval(wInt); wInt=null; wSec=3000; wT.textContent='50:00'; wS.textContent='Bắt đầu'; };
+
+/* ---------- prompts ---------- */
+let pDone = store.get('pdone', {}); let pF='all';
+function fmtPrompt(b){
+  return esc(b).split('\n').map(l=>{
+    if (/^\s*PHIÊN BẢN|^\s*Đề\s*\d/i.test(l)) return `<span class="pv">${l}</span>`;
+    if (/^\s*part\s*\d/i.test(l)) { const m=l.match(/^(\s*part\s*[\d.]+\s*[:.]?)(.*)$/i); return `<span class="ph">${m[1].toUpperCase()}</span>${m[2]}`; }
+    return l;
+  }).join('\n').replace(/\n(<span class="p[hv]">)/g,'$1');
+}
+function renderPrompts(){
+  const q = document.getElementById('pSearch').value.trim().toLowerCase();
+  const list = PROMPTS.map((p,i)=>({...p,i})).filter(p=>(pF!=='prio'||p.rank>=0)&&(pF!=='todo'||!pDone[p.title])&&(!q||(p.title+' '+p.body).toLowerCase().includes(q)));
+  document.getElementById('pCount').textContent = `${list.length}/${PROMPTS.length} · đã luyện ${Object.keys(pDone).length}`;
+  document.getElementById('promptBox').innerHTML = list.map(p=>`<details class="pr"><summary>${p.rank>=0?'<span class="star">★</span>':'<span class="muted">·</span>'} ${esc(p.title)} ${p.versions>1?`<span class="pill">${p.versions} phiên bản</span>`:''}<label class="donebox" onclick="event.stopPropagation()"><input type="checkbox" data-p="${esc(p.title)}" ${pDone[p.title]?'checked':''}>Đã luyện</label></summary><div class="prbody">${fmtPrompt(p.body)}</div></details>`).join('') || '<p class="muted">Không tìm thấy đề phù hợp.</p>';
+}
+document.getElementById('promptBox').addEventListener('change', e=>{ const t=e.target.dataset.p; if(!t) return; if(e.target.checked) pDone[t]=1; else delete pDone[t]; store.set('pdone', pDone); renderPrompts(); });
+document.getElementById('pFilter').onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; pF=b.dataset.f; document.querySelectorAll('#pFilter .chip').forEach(c=>c.classList.toggle('on',c===b)); renderPrompts(); };
+document.getElementById('pSearch').oninput=renderPrompts;
+
+/* ---------- speaking ---------- */
+document.getElementById('speakBox').innerHTML = SPEAK1.map((x,i)=>`<details class="pr"><summary><span class="muted">${i+1}.</span> ${esc(x.q)}</summary><div class="prbody">${esc(x.a)}</div></details>`).join('');
+let sPrep=0, sTalk=30, sInt=null; const sT=document.getElementById('sTimer'), sP=document.getElementById('sPhase');
+document.getElementById('sMode').onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; document.querySelectorAll('#sMode .chip').forEach(c=>c.classList.toggle('on',c===b)); [sPrep,sTalk]=b.dataset.t.split(',').map(Number); stopS(); };
+function stopS(){ clearInterval(sInt); sInt=null; sT.textContent=mmss(sPrep||sTalk); sP.textContent='Sẵn sàng'; }
+function beep(){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); const o=a.createOscillator(); o.connect(a.destination); o.frequency.value=880; o.start(); o.stop(a.currentTime+.2);}catch(e){} }
+document.getElementById('sStart').onclick=()=>{ stopS(); let phase = sPrep?'prep':'talk', s = sPrep||sTalk;
+  sP.textContent = phase==='prep'?'Chuẩn bị…':'Nói!'; sT.textContent=mmss(s);
+  sInt=setInterval(()=>{ s--; sT.textContent=mmss(Math.max(s,0)); if(s<=0){ beep(); if(phase==='prep'){ phase='talk'; s=sTalk; sP.textContent='Nói!'; } else { clearInterval(sInt); sInt=null; sP.textContent='Hết giờ'; } } },1000); };
+document.getElementById('sStop').onclick=stopS;
+document.getElementById('sRand').onclick=()=>{ const el=document.getElementById('sQ'); const x=SPEAK1[Math.floor(Math.random()*SPEAK1.length)]; el.style.display='block'; el.textContent=x.q; };
+
+/* ---------- ghi chú tài liệu (trích nguyên văn) ---------- */
+const NOTES = [
+ {h:"File Excel của cô (key Listening, Reading và đề Writing, Speaking)", l:["LISTEN Trọng Điểm (File này thi trúng nhiều). File này học đủ 4 Part của Listening.","Lis part 1 (update): câu 1-13 · Lis Part 2 (Update): Câu 14 · Lis Part 3 (Update): câu 15 · Lis part 4 (update): câu 16-17.","Lis học cả File Update và File Trọng Điểm.","Read Part 1, 2, 3, 4 (update).","Lưu ý: Read phải dịch thật kĩ và nhớ nội dung các part để ôn tập vì đi thi hiện nay paraphrase rất nhiều."]},
+ {h:"Khoanh vùng trọng điểm Viết (update liên tục)", l:["Lọc liên tục hàng ngày, có thể có sự thay đổi nhỏ về bộ đề theo từng ngày, bạn chú ý mỗi ngày đều vào check đường link này để kiểm soát bộ đề Viết trọng điểm của hiện tại.","Nhặt các đề trọng điểm ở link tổng.","Danh sách: "+PRIORITY.join(", ")+"."]},
+ {h:"Listening Part 1 (ảnh ngân hàng đề)", l:["Listening part 1 chứa tổng 13 câu hỏi, toàn bộ là trắc nghiệm 3 đáp án.","Biểu mẫu này tổng hợp khoảng 150 câu, đề thi thật sẽ nhặt ra 13 câu trong số 150 câu này."]}
+];
+document.getElementById("tipsBox").innerHTML = NOTES.map(x=>`<div class="card"><h3>${x.h}</h3><ul class="clean">${x.l.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+
+/* ---------- init ---------- */
+renderAll(); renderPrompts();
+{ const t = store.get('tab','today'); if (t==='day') openDay(store.get('cur', Math.max(1,todayN()))); else show(t); }
+window.addEventListener('beforeunload', ()=>store.set('cur', CUR));
+</script>
+</body>
+</html>

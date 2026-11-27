@@ -1,0 +1,13 @@
+﻿WORKBOOK:          
+=== xl/worksheets/sheet1.xml
+A3=LISTEN Trọng Điểm (File này thi trúng nhiều) | C3=File này học đủ 4 Part của Listening
+A4=Lis part 1 (update): câu 1-13 | C4=Lis học cả File Update và File Trọng Điểm
+A5=Lis Part 2 ( Update ): Câu 14
+A6=Lis Part 3 (Update): câu 15
+A7=Lis part 4(update): câu 16-17
+A8=Read Part 1(update)
+A9=Read Part 2 (update)
+A10=Read Part 3(update)
+A11=Read Part 4 (update)
+A15=Lưu ý: Read phải dịch thật kĩ và nhớ nội dung các part để ôn tập vì đi thi hiện nay paraphrase rất nhiều  
+B23=c
