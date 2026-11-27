@@ -8,6 +8,7 @@ Mở `index.html` bằng trình duyệt là dùng được, hoặc dùng bản o
 
 ## Nội dung
 - **Lộ trình 84 ngày**: mỗi ngày có kế hoạch học, phần học trong ngày và bài kiểm tra cuối ngày tự chấm (cần đạt ≥ 80%). Ngày 7 mỗi tuần là ôn tập; ngày 73, 76, 80, 83 thi thử.
+- **Listening và Reading mỗi ngày**: ngày học nào cũng có đủ Listening Part 1–4 (câu mới của hôm đó + câu cũ ôn lại, ưu tiên câu từng sai) và Reading Part 1–4 trong file của cô. Toàn bộ câu Listening mới được học hết trong tuần 1–6; từ tuần 7 chỉ còn ôn.
 - **Listening**
   - Part 1: ngân hàng 216 câu (2 bộ).
   - Part 2 (câu 14): 12 chủ đề có lời thoại và đáp án.
