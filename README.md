@@ -2,7 +2,9 @@
 
 Trang web tự học Aptis B2 trong 12 tuần, chỉ dùng tài liệu ôn thi của người học (không có nội dung tự soạn).
 
-Mở `index.html` bằng trình duyệt là dùng được. Tiến độ, điểm bài test và bài viết nháp chỉ lưu trên trình duyệt đang dùng.
+Mở `index.html` bằng trình duyệt là dùng được, hoặc dùng bản online: https://ainhanpriwork-bot.github.io/aptis-b2-lo-trinh/
+
+**Lưu tiến độ:** bấm nút 👤 để tạo hồ sơ riêng cho từng người (nhiều người dùng chung một máy không bị lẫn). Tiến độ chỉ lưu trên trình duyệt, không gửi lên máy chủ nào; để chuyển sang máy khác, dùng “Tải file tiến độ” rồi “Nhập file tiến độ” trên máy mới.
 
 ## Nội dung
 - **Lộ trình 84 ngày**: mỗi ngày có kế hoạch học, phần học trong ngày và bài kiểm tra cuối ngày tự chấm (cần đạt ≥ 80%). Ngày 7 mỗi tuần là ôn tập; ngày 73, 76, 80, 83 thi thử.
