@@ -253,6 +253,14 @@ footer{font-weight:600}
 #heroMascot{margin:-4px 0 10px}
 .mascot-pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .mascot-pick img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid var(--outline)}
+/* speaking */
+.spimgs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.spimgs img{max-width:min(100%,340px);max-height:240px;border-radius:12px;border:2px solid var(--outline);object-fit:cover;background:var(--surface-2)}
+.spqa{margin:8px 0;border-top:1px dashed var(--line);padding-top:8px}
+.spqa b{display:block;margin-bottom:4px}
+.spqa div{white-space:pre-wrap;font-size:14px}
+.spform{white-space:pre-wrap;font-size:14px}
+[data-sp][hidden]{display:none}
 /* pháo giấy khi đạt bài test */
 .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:999;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
@@ -403,12 +411,14 @@ footer{font-weight:600}
 <!-- SPEAKING -->
 <section class="view" id="v-speak">
   <h1>Luyện Nói</h1>
-  <p class="lead">17 câu hỏi Speaking Part 1 kèm bài mẫu từ tài liệu “Speaking Part 1 – Real Tests”.</p>
+  <p class="lead">Speaking Part 1–4 từ tài liệu “Speaking Part 1/2,3/4 – Real Tests” và các form của cô. Đề có ★ là đề in đậm ở mục lục (trọng điểm).</p>
   <div class="grid g2">
     <div class="card">
       <h3>Đồng hồ luyện nói</h3>
       <div class="chips" id="sMode" style="margin:8px 0 12px">
         <button class="chip on" data-t="0,30">P1 · 30s</button>
+        <button class="chip" data-t="0,45">P2–P3 · 45s</button>
+        <button class="chip" data-t="60,120">P4 · 1' chuẩn bị + 2'</button>
       </div>
       <div class="muted small" id="sPhase">Sẵn sàng</div>
       <div class="timer" id="sTimer">0:30</div>
@@ -416,8 +426,11 @@ footer{font-weight:600}
       <div class="tpl" id="sQ" style="display:none"></div>
     </div>
   </div>
-  <h2>Speaking Part 1: câu hỏi thật và bài mẫu</h2>
-  <div class="grid" id="speakBox" style="gap:8px"></div>
+  <div class="chips" id="spTabs" style="margin-top:18px"><button class="chip on" data-p="1">Part 1</button><button class="chip" data-p="2">Part 2</button><button class="chip" data-p="3">Part 3</button><button class="chip" data-p="4">Part 4</button></div>
+  <div data-sp="1"><h2>Speaking Part 1: câu hỏi thật và bài mẫu</h2><div id="spForm1"></div><div class="grid" id="speakBox" style="gap:8px;margin-top:10px"></div></div>
+  <div data-sp="2" hidden><h2>Speaking Part 2: tả 1 bức tranh + 2 câu hỏi</h2><div id="spForm2"></div><div class="row" style="margin:10px 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="spKey" data-for="2">Chỉ đề trọng điểm ★</label></div><div class="grid" id="sp2List" style="gap:8px"></div></div>
+  <div data-sp="3" hidden><h2>Speaking Part 3: so sánh 2 bức tranh + 2 câu hỏi</h2><div id="spForm3"></div><div class="row" style="margin:10px 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="spKey" data-for="3">Chỉ đề trọng điểm ★</label></div><div class="grid" id="sp3List" style="gap:8px"></div></div>
+  <div data-sp="4" hidden><h2>Speaking Part 4: 3 câu hỏi (1 bức tranh)</h2><div id="spForm4"></div><h3 style="margin-top:16px">45 đề Part 4</h3><div class="card"><ol class="small" id="sp4Topics" style="margin:0;padding-left:20px;columns:2 260px"></ol></div><h3 style="margin-top:16px">Bài mẫu gộp đề (dạng kể chuyện)</h3><div class="grid" id="sp4Groups" style="gap:8px"></div><h3 style="margin-top:16px">Đề dị (quan điểm cá nhân, hiếm gặp)</h3><div class="grid" id="sp4Odd" style="gap:8px"></div></div>
 </section>
 
 <!-- TIPS -->

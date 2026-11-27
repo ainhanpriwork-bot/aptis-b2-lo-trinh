@@ -49,6 +49,11 @@ const SPLEARN = {}; STUDY.slice(0, SPEAK1.length).forEach((n,k)=>SPLEARN[n]=k);
 const spLearned = n => Object.keys(SPLEARN).filter(d=>+d<=n).map(d=>SPLEARN[d]);
 const READNOTE = '“Read phải dịch thật kĩ và nhớ nội dung các part để ôn tập vì đi thi hiện nay paraphrase rất nhiều.”';
 const L4DAY = {}, L4BDAY = {};
+const keyFirst = arr => arr.map((x,i)=>i).sort((a,b)=>(arr[b].key?1:0)-(arr[a].key?1:0) || a-b);
+const SP2ORD = keyFirst(SP2), SP3ORD = keyFirst(SP3);
+const SP4ITEMS = [...SP4.groups.map((g,i)=>({kind:'g', i, title:g.title})), ...SP4.odd.map((o,i)=>({kind:'o', i, title:o.title}))];
+const SP2NEW = spread(SP2.length), SP3NEW = spread(SP3.length), SP4NEW = spread(SP4ITEMS.length);
+const spxLearned = (map, ord, n) => NEWDAYS.filter(d=>d<=n && map[d]).flatMap(d=>map[d].map(i=>ord ? ord[i] : i));
 
 const DAYS = [];
 (function build(){
@@ -93,10 +98,15 @@ const DAYS = [];
     // Speaking Part 1
     if (SPLEARN[n]!==undefined){ D.sp = SPLEARN[n]; D.s.push(['speak',20,`<b>Speaking Part 1 · câu ${D.sp+1}</b>: “${esc(SPEAK1[D.sp].q)}”. Đọc bài mẫu trong tài liệu (mục bên dưới), thay thông tin bằng của bạn, nói to 30 giây và ghi âm.`]); }
     else D.s.push(['speak',15, D.mock ? '<b>THI THỬ Speaking Part 1</b>: 4 câu ngẫu nhiên trong bài test, mỗi câu 30 giây.' : '<b>Ôn Speaking Part 1</b>: 2 câu ngẫu nhiên trong bài test, mỗi câu 30 giây.']);
+    // Speaking Part 2, 3, 4: đề mới (tuần 1–6)
+    D.sp2 = (SP2NEW[n]||[]).map(i=>SP2ORD[i]); D.sp3 = (SP3NEW[n]||[]).map(i=>SP3ORD[i]); D.sp4 = SP4NEW[n]||[];
+    const spNew = [...D.sp2.map(i=>`Part 2 “${esc(SP2[i].title)}”${SP2[i].key?' ★':''}`), ...D.sp3.map(i=>`Part 3 “${esc(SP3[i].title)}”${SP3[i].key?' ★':''}`), ...D.sp4.map(i=>`Part 4 “${esc(SP4ITEMS[i].title)}”`)];
+    if (spNew.length) D.s.push(['speak', 10*spNew.length+5, `<b>Speaking · đề mới hôm nay</b>: ${spNew.join(' · ')}. Xem ảnh, đọc bài mẫu ở mục bên dưới, áp dụng form trong tab Nói, rồi nói to và bấm giờ.`]);
+    else if (!D.mock) D.s.push(['speak', 20, '<b>Ôn Speaking Part 2–4</b>: bài test có 1 đề Part 2, 1 đề Part 3 và 1 đề Part 4 đã học, nói to theo form và bấm giờ.']);
     // Writing step
     const wr = D.wr;
     D.s.push(['write',PMIN[wr.part], `${D.mock?'<b>THI THỬ Writing</b>: ':''}Viết đề <b>${esc(wr.p.title)}${wr.p.rank>=0?' ★':''}</b> · ${PLBL[wr.part]}${wr.pass?` (lần ${wr.pass})`:''}. Đề bài và ô viết nằm trong bài test, có đếm chữ theo yêu cầu của đề.`]);
-    D.t = D.mock ? `THI THỬ · ${wr.p.title}` : `${wr.p.title} ${PLBL[wr.part]} · Listening P1–4 ${fresh.length?'(câu mới + ôn)':'(ôn)'} · Reading P1–4${D.sp!==undefined?` · Speaking câu ${D.sp+1}`:''}`;
+    D.t = D.mock ? `THI THỬ · ${wr.p.title}` : `${wr.p.title} ${PLBL[wr.part]} · Listening P1–4 ${fresh.length?'(câu mới + ôn)':'(ôn)'} · Reading P1–4 · Speaking P1–4`;
     DAYS[n] = D;
   });
   for (let n=7;n<=84;n+=7){
@@ -107,6 +117,7 @@ const DAYS = [];
          ['lis',10,'<b>Ôn Listening Part 4</b>: bài test có 2 topic trắc nghiệm ngẫu nhiên trong các topic đã học.'],
          ['read',35,`<b>Ôn Reading Part 1–4</b>: đọc lại bản dịch các bài trong file Reading Update của tuần. ${READNOTE}`],
          ['speak',20,'<b>Ôn Speaking Part 1</b>: 3 câu ngẫu nhiên trong các câu đã học, mỗi câu 30 giây, ghi âm và nghe lại.'],
+         ['speak',25,'<b>Ôn Speaking Part 2–4</b>: bài test có 1 đề mỗi part trong các đề đã học, nói to theo form trong tab Nói.'],
          ['write',30,'Đọc lại các bài viết trong tuần (ở mục Bài test của từng ngày), đối chiếu với yêu cầu số chữ của từng part.']]};
   }
 })();
@@ -149,6 +160,8 @@ function wrItems(wr){
   return out;
 }
 const spQ = k => ({t:'r', q:SPEAK1[k].q, sec:30, sp:k});
+const sp23Q = (part, i, fresh) => { const T = part===2 ? SP2[i] : SP3[i]; return {t:'r', tag:`Speaking Part ${part} · ${T.title}${T.key?' ★':''}${fresh?'':' · ôn lại'}`, q:'Nói lần lượt từng câu, mỗi câu 45 giây:', qs:T.qa.map(x=>x.q), img:T.img, sec:45*Math.max(1,T.qa.length)}; };
+const sp4Q = (i, fresh) => { const it = SP4ITEMS[i]; const qs = it.kind==='o' ? SP4.odd[it.i].qa.map(x=>x.q) : []; return {t:'r', tag:`Speaking Part 4 · ${it.title}${fresh?'':' · ôn lại'}`, q: it.kind==='o' ? 'Chuẩn bị 1 phút, rồi nói 2 phút cho 3 câu hỏi:' : 'Chuẩn bị 1 phút, rồi nói 2 phút kể chuyện theo bài gộp đề (dùng form Part 4 trong tab Nói).', qs, sec:120}; };
 const l2Learned = n => STUDY.filter(d=>d<=n && DAYS[d].l2!==undefined).map(d=>DAYS[d].l2);
 const l2Items = (k, fresh) => LIS2[k].q.map(([s,a])=>({t:'m', q:s, ans:a, l2:k, fresh}));
 const l3Learned = n => STUDY.filter(d=>d<=n && DAYS[d].l3!==undefined).map(d=>DAYS[d].l3);
@@ -169,6 +182,7 @@ function buildQuiz(n){
     l1Pick(l1Learned(n), 15).forEach(i=>out.push(l1Q(i)));
     l2rev(); l3rev(); l4rev(); l4brev();
     pick(spLearned(n), 3).forEach(k=>out.push(spQ(k)));
+    { const a=spxLearned(SP2NEW,SP2ORD,n), b=spxLearned(SP3NEW,SP3ORD,n), c=spxLearned(SP4NEW,null,n); if(a.length) out.push(sp23Q(2,pick(a,1)[0])); if(b.length) out.push(sp23Q(3,pick(b,1)[0])); if(c.length) out.push(sp4Q(pick(c,1)[0])); }
     return out;
   }
   // Part 1: câu mới + câu cũ (ưu tiên câu từng sai)
@@ -187,6 +201,8 @@ function buildQuiz(n){
   wrItems(D.wr).forEach(x=>out.push(x));
   if (D.sp!==undefined) out.push(spQ(D.sp));
   else pick(spLearned(n), D.mock?4:2).forEach(k=>out.push(spQ(k)));
+  if (D.sp2.length+D.sp3.length+D.sp4.length){ D.sp2.forEach(i=>out.push(sp23Q(2,i,true))); D.sp3.forEach(i=>out.push(sp23Q(3,i,true))); D.sp4.forEach(i=>out.push(sp4Q(i,true))); }
+  else { const a=spxLearned(SP2NEW,SP2ORD,n), b=spxLearned(SP3NEW,SP3ORD,n), c=spxLearned(SP4NEW,null,n); if(a.length) out.push(sp23Q(2,pick(a,1)[0])); if(b.length) out.push(sp23Q(3,pick(b,1)[0])); if(c.length) out.push(sp4Q(pick(c,1)[0])); }
   if (D.web){ const P=WEBPART(D.web); out.push({t:'s', q:`Aptis Đề ${D.web} · Listening Part 1 (câu 1–13)`, max:P.p1, key:webKey(D.web,'p1')}); out.push({t:'s', q:`Aptis Đề ${D.web} · Listening Part 4 (câu 16–17)`, max:P.p4, key:webKey(D.web,'p4')}); }
   D.files.forEach(([label,max])=>out.push({t:'s', q:label, max}));
   return out;
@@ -304,6 +320,9 @@ function renderDay(){
   ${D.l4!==undefined ? `${H(`Listening Part 4 hôm nay · topic: ${esc(LIS4[D.l4][0])}`)}<div class="card">${l4Card(D.l4, false)}</div>` : ''}
   ${D.l3!==undefined ? `${H(`Listening Part 3 hôm nay · ${esc(LIS3[D.l3].topic)}`)}<div class="card">${l3Card(D.l3)}</div>` : ''}
   ${D.l2!==undefined ? `${H(`Listening Part 2 hôm nay · ${esc(LIS2[D.l2].topic)}`)}<div class="card">${l2Card(D.l2)}</div>` : ''}
+  ${(D.sp2||[]).map(i=>`${H(`Speaking Part 2 hôm nay · ${esc(SP2[i].title)}`)}<div class="card">${spCard(SP2[i])}</div>`).join('')}
+  ${(D.sp3||[]).map(i=>`${H(`Speaking Part 3 hôm nay · ${esc(SP3[i].title)}`)}<div class="card">${spCard(SP3[i])}</div>`).join('')}
+  ${(D.sp4||[]).map(i=>`${H(`Speaking Part 4 hôm nay · ${esc(SP4ITEMS[i].title)}`)}<div class="card">${sp4Card(i)}</div>`).join('')}
   ${D.sp!==undefined ? `${H(`Speaking Part 1 hôm nay · câu ${D.sp+1}`)}<div class="card"><div class="qq">${esc(SPEAK1[D.sp].q)}</div><div class="small muted" style="margin:6px 0">Bài mẫu trong tài liệu “Speaking Part 1 – Real Tests”:</div><div class="tpl">${SPEAK1[D.sp].a ? esc(SPEAK1[D.sp].a) : "Tài liệu chưa có bài mẫu cho câu này."}</div></div>` : ''}
   ${H('Bài kiểm tra cuối ngày')}
   <p class="muted small" style="margin-top:-6px">${QZ.length} câu: Listening Part 1 (chọn đáp án đúng theo tài liệu), Listening Part 2 (chọn người A–D), Listening Part 3 (chọn Man / Woman / Both), Listening Part 4 (trắc nghiệm), Writing (đạt khi đủ số chữ đề yêu cầu), Speaking (bấm giờ 30 giây, nói to rồi tự xác nhận), ô tự chấm cho file của cô (không tính điểm). “Làm lại” sẽ đổi các câu ôn ngẫu nhiên.${quiz[n]?` Điểm cao nhất: <b>${Math.round(quiz[n].best*100)}%</b>.`:''}</p>
@@ -322,11 +341,11 @@ function qHTML(q,i){
   if (q.t==='p4') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 4 · đáp án ${q.j+1}${q.fresh?'':' · ôn lại'}</span></div><div class="qq">Topic: ${esc(q.q)} · gõ lại đáp án thứ ${q.j+1}</div><input class="full" data-p4="${i}" autocomplete="off" spellcheck="false"><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='m' && q.l3!=null) return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 3 · ${esc(LIS3[q.l3].topic)}${q.fresh?'':' · ôn lại'}</span></div><div class="row" style="justify-content:space-between"><div class="qq">${esc(q.q)}</div><select data-m="${i}" style="width:110px"><option value="">–</option><option value="M">Man</option><option value="W">Woman</option><option value="B">Both</option></select></div><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='m') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 2 · ${esc(LIS2[q.l2].topic)}${q.fresh?'':' · ôn lại'}</span></div><div class="row" style="justify-content:space-between"><div class="qq">Ai là người có quan điểm: ${esc(q.q)}</div><select data-m="${i}" style="width:90px"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="fb" data-fb="${i}"></div></div>`;
-  const tag = q.t==='c' ?`Listening Part 1 · ${esc(L1LABEL(q.lis))}${q.fresh?'':' · ôn lại'}` : q.t==='w' ? 'Writing' : q.t==='r' ? `Speaking Part 1 · câu ${q.sp+1}` : 'Tự chấm file của cô';
+  const tag = q.t==='c' ?`Listening Part 1 · ${esc(L1LABEL(q.lis))}${q.fresh?'':' · ôn lại'}` : q.t==='w' ? 'Writing' : q.t==='r' && q.tag ? esc(q.tag) : q.t==='r' ? `Speaking Part 1 · câu ${q.sp+1}` : 'Tự chấm file của cô';
   let body='';
   if (q.t==='c') body = `<div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}"><span>${'ABC'[k]}. ${esc(o)}</span></label>`).join('')}</div>`;
   if (q.t==='w'){ const wk=`${CUR}:${i}:${q.min}`; body = `<div class="qq">${q.q}</div><div class="tpl ctx">${esc(q.ctx)}</div><textarea data-w="${i}" data-wk="${wk}" data-min="${q.min}" data-max="${q.max}" placeholder="Viết ở đây… (bản nháp tự lưu)"></textarea><div class="small"><b data-wc="${i}">0</b> từ · yêu cầu ${q.min}–${q.max} từ</div>`; }
-  if (q.t==='r') body = `<div class="qq">${esc(q.q)}</div><div class="row"><button class="btn sm" data-rt="${i}" data-sec="${q.sec}">⏱ Bắt đầu nói (${q.sec}s)</button><span class="timer sm" data-rd="${i}">${mmss(q.sec)}</span><button class="btn sm" data-rec="${i}">🎙 Ghi âm</button><span data-au="${i}"></span></div><label class="opt"><input type="checkbox" data-rc="${i}"><span>Tôi đã nói đủ 30 giây</span></label>`;
+  if (q.t==='r') body = `${q.img&&q.img.length?`<div class="spimgs">${q.img.map(s=>`<img src="${s}" alt="Ảnh đề" loading="lazy">`).join('')}</div>`:''}<div class="qq">${esc(q.q)}</div>${q.qs&&q.qs.length?`<ol class="small">${q.qs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}<div class="row"><button class="btn sm" data-rt="${i}" data-sec="${q.sec}">⏱ Bắt đầu nói (${q.sec}s)</button><span class="timer sm" data-rd="${i}">${mmss(q.sec)}</span><button class="btn sm" data-rec="${i}">🎙 Ghi âm</button><span data-au="${i}"></span></div><label class="opt"><input type="checkbox" data-rc="${i}"><span>Tôi đã nói đủ thời gian (${mmss(q.sec)})</span></label>`;
   if (q.t==='s') body = `<div class="qq">Nhập số câu đúng: <b>${esc(q.q)}</b></div><div class="row"><input type="number" class="num" min="0" ${q.max?`max="${q.max}"`:''} data-s="${i}" value="${store.get(q.key||('s:'+CUR+':'+q.q),'')}"> ${q.max?`<span class="muted">/ ${q.max}</span>`:''}</div>`;
   return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">${tag}</span></div>${body}<div class="fb" data-fb="${i}"></div></div>`;
 }
@@ -485,3 +504,27 @@ function startL4B(){
 document.getElementById('l4bStart').onclick = startL4B;
 document.getElementById('l4bHide').onclick = ()=>document.getElementById('l4bList').classList.toggle('hideans');
 renderL4B();
+
+/* ---------- Speaking Part 2–4: thẻ hiển thị + tab Nói ---------- */
+function spCard(T){
+  return `${T.img.length?`<div class="spimgs">${T.img.map(s=>`<img src="${s}" alt="Ảnh đề" loading="lazy">`).join('')}</div>`:''}${T.note?`<div class="small muted">${esc(T.note)}</div>`:''}
+  ${T.qa.length ? T.qa.map(x=>`<div class="spqa"><b>${esc(x.q)}</b><div>${esc(x.a)}</div></div>`).join('') : '<p class="small muted">Tài liệu chưa có câu hỏi và bài mẫu cho đề này.</p>'}`;
+}
+function sp4Card(i){
+  const it = SP4ITEMS[i];
+  if (it.kind==='g'){ const g = SP4.groups[it.i]; return `<div class="small muted" style="margin-bottom:6px">Dạng đề kể chuyện (dạng đề hay gặp)</div><div class="spqa"><b>${esc(g.title)}</b><div>${esc(g.text)}</div></div>`; }
+  const o = SP4.odd[it.i]; return `<div class="small muted" style="margin-bottom:6px">Dạng đề quan điểm cá nhân (đề dị, hiếm gặp)</div>${o.qa.map(x=>`<div class="spqa"><b>${esc(x.q)}</b><div>${esc(x.a)}</div></div>`).join('')}`;
+}
+(function speakingTab(){
+  const $ = id => document.getElementById(id);
+  const forms = k => SPFORM[k].map(f=>`<details class="pr"><summary>📝 ${esc(f.h)}</summary><div class="prbody spform">${esc(f.t)}</div></details>`).join('');
+  $('spForm1').innerHTML = forms('p1'); $('spForm2').innerHTML = forms('p2'); $('spForm3').innerHTML = forms('p3');
+  $('spForm4').innerHTML = `<div class="grid" style="gap:8px">${forms('p4')}</div>`;
+  const list = (arr, el, onlyKey) => { $(el).innerHTML = arr.filter(T=>!onlyKey||T.key).map(T=>`<details class="pr"><summary><span class="muted">${T.no}.</span> ${T.key?'<span class="star">★</span> ':''}${esc(T.title)}</summary><div class="prbody" style="white-space:normal">${spCard(T)}</div></details>`).join(''); };
+  list(SP2,'sp2List'); list(SP3,'sp3List');
+  document.querySelectorAll('.spKey').forEach(cb=>cb.onchange=()=>list(cb.dataset.for==='2'?SP2:SP3, 'sp'+cb.dataset.for+'List', cb.checked));
+  $('sp4Topics').innerHTML = SP4.topics.map(t=>`<li>${esc(t.replace(/^Đề\s*\d+\s*[:.]\s*/,''))}</li>`).join('');
+  $('sp4Groups').innerHTML = SP4.groups.map(g=>`<details class="pr"><summary>${esc(g.title)}</summary><div class="prbody">${esc(g.text)}</div></details>`).join('');
+  $('sp4Odd').innerHTML = SP4.odd.map(o=>`<details class="pr"><summary>${esc(o.title)}</summary><div class="prbody" style="white-space:normal">${o.qa.map(x=>`<div class="spqa"><b>${esc(x.q)}</b><div>${esc(x.a)}</div></div>`).join('')}</div></details>`).join('');
+  $('spTabs').onclick = e => { const b=e.target.closest('.chip'); if(!b) return; document.querySelectorAll('#spTabs .chip').forEach(c=>c.classList.toggle('on',c===b)); document.querySelectorAll('[data-sp]').forEach(d=>d.hidden = d.dataset.sp!==b.dataset.p); };
+})();

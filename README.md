@@ -16,10 +16,14 @@ Mở `index.html` bằng trình duyệt là dùng được, hoặc dùng bản o
   - Part 4 (câu 16–17): 34 topic trắc nghiệm + 23 topic bộ đáp án.
   - Liên kết tới trang luyện 17 đề online (Part 1 + Part 4), kèm bảng ghi điểm.
 - **Writing**: 38 đề, 16 đề trọng điểm, có bàn luyện viết đếm chữ.
-- **Speaking Part 1**: 17 câu hỏi kèm bài mẫu, đồng hồ 30 giây, ghi âm.
+- **Speaking**
+  - Part 1: 17 câu hỏi kèm bài mẫu.
+  - Part 2: 35 đề, Part 3: 43 đề (đề ★ là đề in đậm/trọng điểm), có ảnh đề, câu hỏi và bài mẫu.
+  - Part 4: 45 đề, 6 bài mẫu gộp đề, 4 đề dị, các form và template B1/B2.
+  - Đồng hồ luyện nói 30s / 45s / 1 phút chuẩn bị + 2 phút, ghi âm.
 
 ## Cập nhật nội dung
-Dữ liệu nằm trong `src/lis*.js` (Listening) và `data/*.txt` (đề Viết, Speaking, ghi chú). Sau khi sửa, dựng lại trang:
+Dữ liệu nằm trong `src/lis*.js` (Listening), `src/sp.js` + `src/spforms.js` + `img/sp/` (Speaking Part 2–4) và `data/*.txt` (đề Viết, Speaking Part 1, ghi chú). Sau khi sửa, dựng lại trang:
 
 ```
 node src/build.js data src/app.html index.html

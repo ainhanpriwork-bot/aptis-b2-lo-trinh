@@ -37,7 +37,7 @@ for (const x of qa) x.a = x.a.join('\n')
   .replace(/Bộ câu hỏi về/g, 'Nhóm câu hỏi');
 
 const dir = path.dirname(tplPath);
-const tpl = fs.readFileSync(tplPath, 'utf8').replace('/*__PLANJS__*/', ()=>fs.readFileSync(path.join(dir,'plan.js'),'utf8').replace('/*__DAYS__*/', ()=>'').replace('/*__LIS1__*/', ()=>fs.readFileSync(path.join(dir,'lis1.js'),'utf8')+fs.readFileSync(path.join(dir,'lis1b.js'),'utf8')+fs.readFileSync(path.join(dir,'lis2.js'),'utf8')+fs.readFileSync(path.join(dir,'lis3.js'),'utf8')+fs.readFileSync(path.join(dir,'lis4.js'),'utf8')+fs.readFileSync(path.join(dir,'lis4b.js'),'utf8')));
+const tpl = fs.readFileSync(tplPath, 'utf8').replace('/*__PLANJS__*/', ()=>fs.readFileSync(path.join(dir,'plan.js'),'utf8').replace('/*__DAYS__*/', ()=>'').replace('/*__LIS1__*/', ()=>fs.readFileSync(path.join(dir,'lis1.js'),'utf8')+fs.readFileSync(path.join(dir,'lis1b.js'),'utf8')+fs.readFileSync(path.join(dir,'lis2.js'),'utf8')+fs.readFileSync(path.join(dir,'lis3.js'),'utf8')+fs.readFileSync(path.join(dir,'lis4.js'),'utf8')+fs.readFileSync(path.join(dir,'lis4b.js'),'utf8')+fs.readFileSync(path.join(dir,'sp.js'),'utf8')+fs.readFileSync(path.join(dir,'spforms.js'),'utf8')));
 const html = tpl
   .replace('/*__PROMPTS__*/[]', ()=>JSON.stringify(prompts))
   .replace('/*__SPEAK1__*/[]', ()=>JSON.stringify(qa))
