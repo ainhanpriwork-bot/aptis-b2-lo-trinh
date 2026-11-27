@@ -19,11 +19,12 @@ Mở `index.html` bằng trình duyệt là dùng được, hoặc dùng bản o
 - **Speaking**
   - Part 1: 17 câu hỏi kèm bài mẫu.
   - Part 2: 35 đề, Part 3: 43 đề (đề ★ là đề in đậm/trọng điểm), có ảnh đề, câu hỏi và bài mẫu.
-  - Part 4: 45 đề, 6 bài mẫu gộp đề, 4 đề dị, các form và template B1/B2.
+  - Part 4 (aim B1): 45 đề, 6 bài mẫu gộp đề, 4 đề dị, các form và TEMPLATE B1 dễ học.
+- **Từ vựng**: 25 chủ đề × 15 từ (nghĩa, ví dụ, phát âm), gắn với đề của từng ngày. Phần này do trợ lý soạn, không có trong tài liệu gốc.
   - Đồng hồ luyện nói 30s / 45s / 1 phút chuẩn bị + 2 phút, ghi âm.
 
 ## Cập nhật nội dung
-Dữ liệu nằm trong `src/lis*.js` (Listening), `src/sp.js` + `src/spforms.js` + `img/sp/` (Speaking Part 2–4) và `data/*.txt` (đề Viết, Speaking Part 1, ghi chú). Sau khi sửa, dựng lại trang:
+Dữ liệu nằm trong `src/lis*.js` (Listening), `src/sp.js` + `src/spforms.js` + `img/sp/` (Speaking Part 2–4), `src/vocab.js` (từ vựng) và `data/*.txt` (đề Viết, Speaking Part 1, ghi chú). Sau khi sửa, dựng lại trang:
 
 ```
 node src/build.js data src/app.html index.html

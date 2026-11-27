@@ -27,6 +27,22 @@ p3: [{h:"Part 3: MIÊU TẢ 2 TRANH ( làm giống part 2)", t:
 • In the second picture, I can see ( miêu tả bức tranh 2)...
 - Số người? · Mối quan hệ · Khen · Cảm xúc · Miêu tả quần áo · Miêu tả hoạt động của họ (như bức tranh 1)`}],
 p4: [
+{h:"⭐ TEMPLATE B1 dễ học (dùng cho mọi đề kể chuyện Part 4)", t:
+`INTRODUCTION
+To be honest, this is quite an interesting topic for me. I would like to talk about [TOPIC], which happened about [TIME] ago.
+
+BACKGROUND
+At that time, I was [ACTIVITY] in [PLACE] with [PERSON]. The main reason was that I wanted to [PURPOSE].
+
+MAIN STORY
+At first, I felt a little nervous and excited. During that experience, I [ACTION 1]. Besides, I also [ACTION 2].
+Although it was quite challenging, I tried my best to deal with the situation.
+
+RESULT & FEELINGS
+In the end, [RESULT]. I felt really happy because it was a meaningful experience for me.
+
+CONCLUSION
+Overall, I learned a valuable lesson from this experience, and I will never forget it.`},
 {h:"Part 4: 3 câu hỏi (1 bức tranh) · I. Một số liên từ nối kéo dài bài nói", t:
 `Mở bài:
 - Now I will talk about..(bây giờ tôi sẽ nói về)
@@ -83,30 +99,6 @@ EDUCATION: giáo dục là giải pháp bao quát mọi vấn đề trong bài t
 That happened 8 months ago. When I had my summer vacation. At the time, I had a seminar about marketing at my university. It is located in HCM city, which is the most dynamic city in my country. I joined that event with my best friends. The reason why I had that experience was because I wanted to learn some soft skills such as communication and teamwork. I was on cloud nine when I was invited to that meeting. When I began, I had to work in a group of 4 people: Lisa, David, Jack and me. In my group Lisa is the oldest person, she is about 50 years old. I mean that when I worked with her, she did everything very slowly and she was overly careful.
 Besides, when I share ideas and talk with Jack and David I feel over the moon and comfortable.
 Overall, it took us 30 hours to complete that project. We got the good news that we became the champion of that competition. Nếu thừa time, ghép những idioms ở phần Writing để nói.`},
-{h:"TEMPLATE 1 (aim B2) · đề có từ khóa \"khó khăn\", \"thử thách\", \"nỗ lực\", \"vội vã\", \"bận rộn\", \"vấn đề\", \"không được\", hoặc một tình huống bạn phải tìm cách giải quyết", t:
-`Form thứ 1 này xử lý được 90% dạng đề (mô tả trải nghiệm hoặc khó khăn trong quá khứ). 10% (kể lần gặp gỡ bạn bè, hoặc là chuyện gì đó tích cực thì các bạn xem form thứ 2, 3)
-(Mở đầu & Phần 1: Mô tả tranh) "Okay, so in this picture, I can see [ Bối cảnh và hành động chính của tranh ]. More specifically, [ 1-2 chi tiết cụ thể ]. Overall, the atmosphere of the picture seems quite [ Không khí/cảm xúc chung ]."
-(Chuyển ý & Phần 2: Kể chuyện cá nhân) "This picture, and the question about [ Nhắc lại ngắn gọn đề bài ], actually reminds me of a specific time from my past.
-As I remember, it was back in [ Thời điểm, ví dụ: "2022" ] when I was faced with a situation where I had to [ Tình huống hoặc mục tiêu chính ]. The main challenge (thử thách) / unpleasant/ annoying (khó chịu) thing here was [ nêu ra 1 điều thôi nhé ], so what I did to solve it was [ Bạn đã làm gì để giải quyết ].
-I remember it so vividly because it was a very [ Tính từ mô tả trải nghiệm ] experience. When I look back on that moment, I feel really [ Cảm xúc của bạn ]."
-(Chuyển ý & Phần 3: Bàn luận trừu tượng) "As for the final question regarding [ Nhắc lại chủ đề câu hỏi 3 ], I personally believe that [ Đưa ra 1 ý kiến trực tiếp, rõ ràng ]. The main reason for this is because [ Đưa ra 1 lý do ngắn gọn để giải thích - là tại sao bạn nghĩ như vậy ]."
-(Kết luận) "So, that's my story and my thoughts on the topic. Thank you for listening."`},
-{h:"TEMPLATE 2 (Cho Trải Nghiệm Tích Cực & Vui Vẻ)", t:
-`Áp dụng cho các đề: Gặp bạn bè mới, nhận quà, kỳ nghỉ lễ, đi công viên giải trí, cười lớn với bạn, tham gia lễ hội âm nhạc, thăm bạn bè,…..
-(Mở đầu & Phần 1: Mô tả tranh) "Okay, so in this picture, I can see [ Bối cảnh và hành động chính của tranh ]. More specifically, [ 1-2 chi tiết cụ thể ]. Overall, the atmosphere of the picture seems quite [ Không khí/cảm xúc chung ]."
-(Chuyển ý & Phần 2: Kể chuyện cá nhân - Tích cực) "This picture, and the question about [ Nhắc lại ngắn gọn đề bài ], actually brings back a very happy memory for me.
-I remember it was on [ Thời điểm, ví dụ: "my birthday last year" ] when I had a chance to [ Tình huống hoặc sự kiện chính ]. The most wonderful part of that day was when [ Nêu ra hành động hoặc khoảnh khắc đáng nhớ nhất ].
-The reason I remember it so fondly is because it was such a [ Tính từ mô tả trải nghiệm, ví dụ: "joyful", "heart-warming", "fantastic" ] experience. That moment made me feel incredibly [ Cảm xúc của bạn, ví dụ: "happy", "loved", "grateful" ]."
-(Chuyển ý & Phần 3: Bàn luận trừu tượng - Tích cực) "As for the final question regarding [ Nhắc lại chủ đề câu hỏi 3 ], I personally believe that [ Đưa ra 1 ý kiến tích cực, rõ ràng ]. That's because these small moments of happiness are what make life beautiful."
-(Kết luận) "So, that's my happy story and my thoughts on the topic. Thank you for listening."`},
-{h:"Template 3: Cho Trải Nghiệm Trung Tính & Kể Chuyện Đơn Thuần", t:
-`Áp dụng cho các đề: Đọc một cuốn sách hay, đi xem tác phẩm nghệ thuật, vào rừng chơi, thăm thành phố mới, thăm tòa nhà cổ/cao tầng, tham gia khóa học tiếng Anh, có một chuyến đi dài,…..
-(Mở đầu & Phần 1: Mô tả tranh) "Okay, so in this picture, I can see [ Bối cảnh và hành động chính của tranh ]. More specifically, [ 1-2 chi tiết cụ thể ]. Overall, the atmosphere of the picture seems quite [ Không khí/cảm xúc chung ]."
-(Chuyển ý & Phần 2: Kể chuyện cá nhân - Trung tính) "This picture, and the question about [ Nhắc lại ngắn gọn đề bài ], reminds me of a specific experience I had.
-I recall it was about [ Thời điểm, ví dụ: "two years ago" ] when I decided to [ Tình huống hoặc sự kiện chính ]. What I remember most about that experience was [ Nêu ra chi tiết hoặc quan sát đáng chú ý nhất ].
-I think the reason it's so memorable is because it was a very [ Tính từ mô tả trải nghiệm, ví dụ: "interesting", "unique", "fascinating" ] experience. It gave me a new perspective on [ Lĩnh vực liên quan, ví dụ: "art", "history", "nature" ]."
-(Chuyển ý & Phần 3: Bàn luận trừu tượng - Trung tính) "As for the final question regarding [ Nhắc lại chủ đề câu hỏi 3 ], I personally think that [ Đưa ra 1 ý kiến trung lập, rõ ràng ]. The main reason for this is that it helps us broaden our horizons and learn new things."
-(Kết luận) "So, that's my story and my thoughts on the topic. Thank you for listening."`},
 {h:"Một lần nhận được email quan trọng + Kể lần đi xem tác phẩm nghệ thuật · Topic: Visiting a historical museum.", t:
 `Why: I am a student at Ton Duc Thang University , and my major is economic law. => Therefore, I have received a lot of important emails.
 When: As far as I remember, it was 2 weeks ago on Independence day.

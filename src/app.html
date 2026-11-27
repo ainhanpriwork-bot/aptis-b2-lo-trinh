@@ -261,6 +261,15 @@ footer{font-weight:600}
 .spqa div{white-space:pre-wrap;font-size:14px}
 .spform{white-space:pre-wrap;font-size:14px}
 [data-sp][hidden]{display:none}
+/* từ vựng */
+.tag-voc{color:var(--c-core)} .bg-voc{background:var(--c-core)}
+.vtab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 10px}
+.vtab td{padding:6px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
+.vtab td:first-child{white-space:nowrap;font-weight:700}
+.vtab .vm{color:var(--c-read);font-weight:600}
+.vtab .vx{color:var(--muted);font-size:13px}
+.hidevm .vm{filter:blur(6px)}
+.spk{border:2px solid var(--outline);background:var(--accent);border-radius:999px;cursor:pointer;padding:0 6px;font-size:12px;line-height:20px;margin-right:4px}
 /* pháo giấy khi đạt bài test */
 .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:999;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
@@ -276,6 +285,7 @@ footer{font-weight:600}
     <button data-v="l1">Listening</button>
     <button data-v="write">Đề Viết</button>
     <button data-v="speak">Nói</button>
+    <button data-v="vocab">Từ vựng</button>
     <button data-v="tips">Ghi chú tài liệu</button>
   </nav>
   <button class="prof" id="profBtn" title="Hồ sơ và sao lưu tiến độ">👤 <span id="profName"></span></button>
@@ -315,6 +325,7 @@ footer{font-weight:600}
     <div class="card"><span class="pill"><i class="dot bg-lis"></i>Nghe / <i class="dot bg-read"></i>Đọc</span><h3 style="margin-top:8px">File của cô</h3><div class="small muted">Listening Update, Listening Trọng Điểm và Reading Update, kèm ô tự chấm.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-speak"></i>Speaking Part 1</span><h3 style="margin-top:8px">17 câu + bài mẫu</h3><div class="small muted">Mỗi ngày 1 câu mới trong 3 tuần đầu, sau đó ôn ngẫu nhiên.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-write"></i>Writing</span><h3 style="margin-top:8px">38 đề, 16 trọng điểm</h3><div class="small muted">Part 1–2 → Part 3 → Part 4 → cả 4 part các đề trọng điểm.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-voc"></i>Từ vựng</span><h3 style="margin-top:8px">25 chủ đề</h3><div class="small muted">Học từ theo chủ đề của đề hôm đó, có phát âm 🔊; ôn từ cũ trong bài test.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-rev"></i>Cuối mỗi ngày</span><h3 style="margin-top:8px">Bài test</h3><div class="small muted">Câu hỏi lấy từ chính tài liệu. Cần đạt ≥ 80%.</div></div>
   </div>
 </section>
@@ -431,6 +442,15 @@ footer{font-weight:600}
   <div data-sp="2" hidden><h2>Speaking Part 2: tả 1 bức tranh + 2 câu hỏi</h2><div id="spForm2"></div><div class="row" style="margin:10px 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="spKey" data-for="2">Chỉ đề trọng điểm ★</label></div><div class="grid" id="sp2List" style="gap:8px"></div></div>
   <div data-sp="3" hidden><h2>Speaking Part 3: so sánh 2 bức tranh + 2 câu hỏi</h2><div id="spForm3"></div><div class="row" style="margin:10px 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="spKey" data-for="3">Chỉ đề trọng điểm ★</label></div><div class="grid" id="sp3List" style="gap:8px"></div></div>
   <div data-sp="4" hidden><h2>Speaking Part 4: 3 câu hỏi (1 bức tranh)</h2><div id="spForm4"></div><h3 style="margin-top:16px">45 đề Part 4</h3><div class="card"><ol class="small" id="sp4Topics" style="margin:0;padding-left:20px;columns:2 260px"></ol></div><h3 style="margin-top:16px">Bài mẫu gộp đề (dạng kể chuyện)</h3><div class="grid" id="sp4Groups" style="gap:8px"></div><h3 style="margin-top:16px">Đề dị (quan điểm cá nhân, hiếm gặp)</h3><div class="grid" id="sp4Odd" style="gap:8px"></div></div>
+</section>
+
+<!-- VOCAB -->
+<section class="view" id="v-vocab">
+  <h1>Từ vựng theo chủ đề</h1>
+  <p class="lead">25 chủ đề, mỗi chủ đề 15 từ kèm nghĩa và câu ví dụ, bao phủ các chủ đề trong đề Viết, Speaking và Listening. <b>Phần này do trợ lý soạn</b> theo yêu cầu của bạn (không có trong tài liệu của cô). Trong lộ trình, mỗi ngày học từ của chủ đề khớp với đề hôm đó và ôn lại từ cũ.</p>
+  <div class="card"><div class="row"><button class="btn pri" id="vStart">Kiểm tra 10 từ ngẫu nhiên</button><button class="btn" id="vHide">Ẩn/hiện nghĩa</button><input type="search" id="vSearch" placeholder="Tìm từ: concert, môi trường…" style="flex:1;min-width:180px"></div></div>
+  <div id="vPrac" style="margin-top:14px"></div>
+  <div class="grid" id="vList" style="gap:8px;margin-top:14px"></div>
 </section>
 
 <!-- TIPS -->

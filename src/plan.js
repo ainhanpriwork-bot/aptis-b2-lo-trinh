@@ -5,7 +5,7 @@
 const L1LABEL = i => LIS1[i][3] || ('câu ' + (i+1));
 const L1OK = LIS1.map((x,i)=>i).filter(i=>LIS1[i][2]>=0);
 const weekOf = n => Math.ceil(n/7), dowOf = n => (n-1)%7;
-const TAGN = {lis:'NGHE', read:'ĐỌC', write:'VIẾT', speak:'NÓI', rev:'ÔN'};
+const TAGN = {lis:'NGHE', read:'ĐỌC', write:'VIẾT', speak:'NÓI', rev:'ÔN', voc:'TỪ VỰNG'};
 const sid = (n,i) => `d${n}s${i}`;
 let quiz = store.get('quiz', {}); const saveQuiz = () => store.set('quiz', quiz);
 let l1w = store.get('l1w', {});
@@ -138,6 +138,33 @@ MOCK.forEach(n=>{ DAYS[n].s.splice(1, 0, ['lis',10,`Xem lại trên ${webLink('t
 const WEBPART = k => WEBSETS[k-1]===17 ? {p1:13, p4:2} : {p1:0, p4:0};
 const webKey = (k,p) => `web:${k}:${p}`;
 
+/* ---------- Từ vựng: gắn chủ đề với đề của từng ngày (tuần 1–6), mỗi ngày tối đa 2 chủ đề mới ---------- */
+const VOCDAY = {};
+(function(){
+  const left = new Set(VOCAB.map((_,i)=>i));
+  const textOf = D => [D.wr&&D.wr.p.title, ...(D.sp2||[]).map(i=>SP2[i].title), ...(D.sp3||[]).map(i=>SP3[i].title), ...(D.sp4||[]).map(i=>SP4ITEMS[i].title),
+    D.l2!==undefined&&LIS2[D.l2].topic, D.l3!==undefined&&LIS3[D.l3].topic, D.l4!==undefined&&LIS4[D.l4][0], D.l4b!==undefined&&LIS4B[D.l4b][0]].filter(Boolean).join(' | ');
+  const days = STUDY.filter(n=>!MOCK.has(n));
+  for (const n of days){
+    if (!left.size) break;
+    const D = DAYS[n], txt = textOf(D);
+    let pickd = [...left].filter(si=>VOCAB[si].kw.test(txt)).slice(0,2);
+    if (!pickd.length) pickd = [[...left][0]];
+    pickd.forEach(si=>{ left.delete(si); VOCDAY[si] = n; });
+    D.voc = pickd;
+    D.s.splice(1, 0, ['voc', 8*pickd.length+5, `<b>Từ vựng · chủ đề ${pickd.map(si=>'“'+esc(VOCAB[si].name)+'”').join(', ')}</b> (${pickd.length*15} từ) ở mục bên dưới: bấm 🔊 nghe, đọc to ví dụ, che nghĩa để tự kiểm tra.`]);
+  }
+  STUDY.filter(n=>!DAYS[n].voc && !MOCK.has(n)).forEach(n=>DAYS[n].s.splice(1,0,['voc',10,'<b>Ôn từ vựng</b>: bài test có 8 từ ngẫu nhiên trong các chủ đề đã học.']));
+  for (let n=7;n<=84;n+=7) DAYS[n].s.splice(1,0,['voc',10,'<b>Ôn từ vựng</b>: bài test có 10 từ ngẫu nhiên trong các chủ đề đã học.']);
+})();
+const vocLearned = n => Object.keys(VOCDAY).map(Number).filter(si=>VOCDAY[si]<=n).flatMap(si=>VOCAB[si].w.map((_,wi)=>[si,wi]));
+function vocQ([si,wi], fresh){
+  const w = VOCAB[si].w[wi];
+  const others = pick(VOCAB.flatMap(s=>s.w.map(x=>x.vi)).filter(v=>v!==w.vi), 2);
+  const opts = shuffle([w.vi, ...others]);
+  return {t:'v', q:w.en, opts, ans:opts.indexOf(w.vi), si, wi, fresh};
+}
+
 const PHASES = [
   {id:1, name:'Giai đoạn 1', range:'Tuần 1–4 · Ngày 1–28', goal:'Mỗi ngày: câu Listening mới của cả 4 part + ôn câu cũ · Listening và Reading Part 1–4 trong file của cô · Writing Part 1–3 · học 17 câu Speaking Part 1.'},
   {id:2, name:'Giai đoạn 2', range:'Tuần 5–8 · Ngày 29–56', goal:'Tuần 5–6: học nốt câu Listening mới của cả 4 part · từ tuần 7 chỉ còn ôn · Listening và Reading Part 1–4 mỗi ngày · Writing Part 4 (email) và 16 đề Viết trọng điểm.'},
@@ -161,7 +188,7 @@ function wrItems(wr){
 }
 const spQ = k => ({t:'r', q:SPEAK1[k].q, sec:30, sp:k});
 const sp23Q = (part, i, fresh) => { const T = part===2 ? SP2[i] : SP3[i]; return {t:'r', tag:`Speaking Part ${part} · ${T.title}${T.key?' ★':''}${fresh?'':' · ôn lại'}`, q:'Nói lần lượt từng câu, mỗi câu 45 giây:', qs:T.qa.map(x=>x.q), img:T.img, sec:45*Math.max(1,T.qa.length)}; };
-const sp4Q = (i, fresh) => { const it = SP4ITEMS[i]; const qs = it.kind==='o' ? SP4.odd[it.i].qa.map(x=>x.q) : []; return {t:'r', tag:`Speaking Part 4 · ${it.title}${fresh?'':' · ôn lại'}`, q: it.kind==='o' ? 'Chuẩn bị 1 phút, rồi nói 2 phút cho 3 câu hỏi:' : 'Chuẩn bị 1 phút, rồi nói 2 phút kể chuyện theo bài gộp đề (dùng form Part 4 trong tab Nói).', qs, sec:120}; };
+const sp4Q = (i, fresh) => { const it = SP4ITEMS[i]; const qs = it.kind==='o' ? SP4.odd[it.i].qa.map(x=>x.q) : []; return {t:'r', tag:`Speaking Part 4 · ${it.title}${fresh?'':' · ôn lại'}`, q: it.kind==='o' ? 'Chuẩn bị 1 phút, rồi nói 2 phút cho 3 câu hỏi:' : 'Chuẩn bị 1 phút, rồi nói 2 phút kể chuyện theo bài gộp đề, dùng TEMPLATE B1 trong tab Nói.', qs, sec:120}; };
 const l2Learned = n => STUDY.filter(d=>d<=n && DAYS[d].l2!==undefined).map(d=>DAYS[d].l2);
 const l2Items = (k, fresh) => LIS2[k].q.map(([s,a])=>({t:'m', q:s, ans:a, l2:k, fresh}));
 const l3Learned = n => STUDY.filter(d=>d<=n && DAYS[d].l3!==undefined).map(d=>DAYS[d].l3);
@@ -174,6 +201,7 @@ function l4MC(k, j){ const ans=LIS4[k][1][j]; const others=pick(LIS4.flatMap((t,
 const l4Items = (k, fresh) => LIS4[k][1].map((_,j)=>({t:'c4', q:`Topic “${LIS4[k][0]}”: đáp án câu ${j+1} là gì?`, ...l4MC(k,j), l4:k, fresh}));
 function buildQuiz(n){
   const D = DAYS[n], out = [];
+  const vocNow = (D.voc||[]).flatMap(si=>VOCAB[si].w.map((_,wi)=>[si,wi])), vocOld = vocLearned(n).filter(([si])=>!(D.voc||[]).includes(si));
   const l2rev = (skip) => { const p=l2Learned(n).filter(x=>x!==skip); if (p.length) l2Items(pick(p,1)[0]).forEach(x=>out.push(x)); };
   const l4brev = (skip) => { const p=l4bLearned(n).filter(x=>x!==skip); if (p.length) l4bItems(pick(p,1)[0]).forEach(x=>out.push(x)); };
   const l4rev = (skip) => { const p=l4Learned(n).filter(x=>x!==skip); if (p.length) l4Items(pick(p,1)[0]).forEach(x=>out.push(x)); };
@@ -181,6 +209,7 @@ function buildQuiz(n){
   if (D.review){
     l1Pick(l1Learned(n), 15).forEach(i=>out.push(l1Q(i)));
     l2rev(); l3rev(); l4rev(); l4brev();
+    pick(vocLearned(n), 10).forEach(x=>out.push(vocQ(x)));
     pick(spLearned(n), 3).forEach(k=>out.push(spQ(k)));
     { const a=spxLearned(SP2NEW,SP2ORD,n), b=spxLearned(SP3NEW,SP3ORD,n), c=spxLearned(SP4NEW,null,n); if(a.length) out.push(sp23Q(2,pick(a,1)[0])); if(b.length) out.push(sp23Q(3,pick(b,1)[0])); if(c.length) out.push(sp4Q(pick(c,1)[0])); }
     return out;
@@ -198,6 +227,8 @@ function buildQuiz(n){
   l4rev(D.l4);
   if (D.l4b!==undefined) l4bItems(D.l4b, true).forEach(x=>out.push(x));
   l4brev(D.l4b);
+  if (vocNow.length){ pick(vocNow, 6).forEach(x=>out.push(vocQ(x,true))); pick(vocOld, 4).forEach(x=>out.push(vocQ(x))); }
+  else pick(vocOld, 8).forEach(x=>out.push(vocQ(x)));
   wrItems(D.wr).forEach(x=>out.push(x));
   if (D.sp!==undefined) out.push(spQ(D.sp));
   else pick(spLearned(n), D.mock?4:2).forEach(k=>out.push(spQ(k)));
@@ -315,6 +346,7 @@ function renderDay(){
   ${H('Kế hoạch học hôm nay')}
   <div class="card">${D.s.map((x,i)=>{ const id=sid(n,i), on=!!done[id]; return `<label class="task step ${on?'done':''}"><input type="checkbox" data-id="${id}" ${on?'checked':''}><span><em class="tag-${x[0]}">${TAGN[x[0]]} · ${x[1]} phút</em><br>${x[2]}</span></label>`; }).join('')}
     <div class="task step"><span><em class="tag-rev">TEST · 20 phút</em><br>Làm bài kiểm tra ở mục cuối cùng khi đã xong các việc trên.</span></div></div>
+  ${D.voc&&D.voc.length ? `${H(`Từ vựng hôm nay · ${D.voc.map(si=>esc(VOCAB[si].name)).join(' · ')}`)}<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small muted">Từ vựng do trợ lý soạn theo chủ đề của hôm nay. Bấm 🔊 để nghe phát âm.</span><button class="btn sm" id="hideV">Ẩn/hiện nghĩa</button></div>${D.voc.map(si=>vocTable(si)).join('')}</div>` : ''}
   ${D.l1 ? `${H(`Listening Part 1 hôm nay (${D.l1.length} câu)`)}<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">Từ ngân hàng đề Listening Part 1 của bạn. Đáp án đúng theo tài liệu được tô xanh.</span><button class="btn sm" id="hideL">Ẩn/hiện đáp án</button></div>${D.l1.map(l1Card).join('')}</div>` : ''}
   ${D.l4b!==undefined ? `${H(`Listening Part 4 hôm nay (trắc nghiệm) · ${esc(LIS4B[D.l4b][0])}`)}<div class="card">${l4bCard(D.l4b)}</div>` : ''}
   ${D.l4!==undefined ? `${H(`Listening Part 4 hôm nay · topic: ${esc(LIS4[D.l4][0])}`)}<div class="card">${l4Card(D.l4, false)}</div>` : ''}
@@ -325,18 +357,20 @@ function renderDay(){
   ${(D.sp4||[]).map(i=>`${H(`Speaking Part 4 hôm nay · ${esc(SP4ITEMS[i].title)}`)}<div class="card">${sp4Card(i)}</div>`).join('')}
   ${D.sp!==undefined ? `${H(`Speaking Part 1 hôm nay · câu ${D.sp+1}`)}<div class="card"><div class="qq">${esc(SPEAK1[D.sp].q)}</div><div class="small muted" style="margin:6px 0">Bài mẫu trong tài liệu “Speaking Part 1 – Real Tests”:</div><div class="tpl">${SPEAK1[D.sp].a ? esc(SPEAK1[D.sp].a) : "Tài liệu chưa có bài mẫu cho câu này."}</div></div>` : ''}
   ${H('Bài kiểm tra cuối ngày')}
-  <p class="muted small" style="margin-top:-6px">${QZ.length} câu: Listening Part 1 (chọn đáp án đúng theo tài liệu), Listening Part 2 (chọn người A–D), Listening Part 3 (chọn Man / Woman / Both), Listening Part 4 (trắc nghiệm), Writing (đạt khi đủ số chữ đề yêu cầu), Speaking (bấm giờ 30 giây, nói to rồi tự xác nhận), ô tự chấm cho file của cô (không tính điểm). “Làm lại” sẽ đổi các câu ôn ngẫu nhiên.${quiz[n]?` Điểm cao nhất: <b>${Math.round(quiz[n].best*100)}%</b>.`:''}</p>
+  <p class="muted small" style="margin-top:-6px">${QZ.length} câu: Listening Part 1 (chọn đáp án đúng theo tài liệu), Listening Part 2 (chọn người A–D), Listening Part 3 (chọn Man / Woman / Both), Listening Part 4 (trắc nghiệm), Từ vựng (chọn nghĩa đúng), Writing (đạt khi đủ số chữ đề yêu cầu), Speaking (bấm giờ 30 giây, nói to rồi tự xác nhận), ô tự chấm cho file của cô (không tính điểm). “Làm lại” sẽ đổi các câu ôn ngẫu nhiên.${quiz[n]?` Điểm cao nhất: <b>${Math.round(quiz[n].best*100)}%</b>.`:''}</p>
   <div id="quizBox">${QZ.map(qHTML).join('')}</div>
   <div class="card result" id="qRes" style="display:none"></div>
   <div class="row" style="margin-top:14px"><button class="btn pri" id="qSubmit">Nộp bài & chấm điểm</button><button class="btn" id="qRetry">Làm lại</button></div>`;
   const box=document.getElementById('dayBox');
   box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openDay(+b.dataset.go));
+  const hv=document.getElementById('hideV'); if (hv) hv.onclick=()=>hv.closest('.card').classList.toggle('hidevm');
   const hl=document.getElementById('hideL'); if (hl) hl.onclick=()=>hl.closest('.card').classList.toggle('hideans');
   document.getElementById('qSubmit').onclick = grade;
   document.getElementById('qRetry').onclick = ()=>{ renderDay(); document.getElementById('quizBox').scrollIntoView({behavior:'smooth',block:'start'}); };
   box.querySelectorAll('textarea[data-wk]').forEach(ta=>{ ta.value=store.get('w:'+ta.dataset.wk,''); countTA(ta); });
 }
 function qHTML(q,i){
+  if (q.t==='v') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Từ vựng · ${esc(VOCAB[q.si].name)}${q.fresh?'':' · ôn lại'}</span></div><div class="qq">“${esc(q.q)}” nghĩa là gì? <button class="spk" data-say="${esc(q.q)}" title="Nghe">🔊</button></div><div class="opts">${q.opts.map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}"><span>${'ABC'[k]}. ${esc(o)}</span></label>`).join('')}</div><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='c4') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 4 · ${esc(q.l4b!=null ? LIS4B[q.l4b][0] : LIS4[q.l4][0])}${q.fresh?'':' · ôn lại'}</span></div><div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}"><span>${'ABC'[k]}. ${esc(o)}</span></label>`).join('')}</div><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='p4') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 4 · đáp án ${q.j+1}${q.fresh?'':' · ôn lại'}</span></div><div class="qq">Topic: ${esc(q.q)} · gõ lại đáp án thứ ${q.j+1}</div><input class="full" data-p4="${i}" autocomplete="off" spellcheck="false"><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='m' && q.l3!=null) return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 3 · ${esc(LIS3[q.l3].topic)}${q.fresh?'':' · ôn lại'}</span></div><div class="row" style="justify-content:space-between"><div class="qq">${esc(q.q)}</div><select data-m="${i}" style="width:110px"><option value="">–</option><option value="M">Man</option><option value="W">Woman</option><option value="B">Both</option></select></div><div class="fb" data-fb="${i}"></div></div>`;
@@ -352,6 +386,7 @@ function qHTML(q,i){
 function countTA(ta){ const n=(ta.value.trim().match(/[\p{L}\p{N}'’-]+/gu)||[]).length; const el=document.querySelector(`[data-wc="${ta.dataset.w}"]`); if(el){ el.textContent=n; el.className = n>=+ta.dataset.min && n<=+ta.dataset.max ? 'ok' : ''; } return n; }
 const dayBox = document.getElementById('dayBox');
 dayBox.addEventListener('click', e=>{
+  const sy=e.target.closest('[data-say]'); if (sy){ e.preventDefault(); say(sy.dataset.say); return; }
   const rt=e.target.closest('[data-rt]'); if (rt){ const i=+rt.dataset.rt; let left=+rt.dataset.sec; const d=dayBox.querySelector(`[data-rd="${i}"]`);
     clearInterval(rt._t); rt.textContent='⏱ Đang nói…'; rt._t=setInterval(()=>{ left--; d.textContent=mmss(Math.max(0,left)); if(left<=0){ clearInterval(rt._t); rt.textContent='⏱ Làm lại'; beep(); } },1000); return; }
   const rc=e.target.closest('[data-rec]'); if (rc) toggleRec(rc);
@@ -378,6 +413,7 @@ function grade(){
     const fb=dayBox.querySelector(`[data-fb="${i}"]`), card=dayBox.querySelector(`[data-q="${i}"]`); let right=false, msg='';
     if (q.t==='c'){ const r=dayBox.querySelector(`input[name="q${i}"]:checked`); right=!!r && +r.value===q.ans; msg = right?'Đúng':`Đáp án theo tài liệu: <b>${esc(q.opts[q.ans])}</b>`;
       if (!right) l1w[q.lis]=(l1w[q.lis]||0)+1; else if (l1w[q.lis] && --l1w[q.lis]<=0) delete l1w[q.lis]; }
+    if (q.t==='v'){ const r=dayBox.querySelector(`input[name="q${i}"]:checked`); right=!!r && +r.value===q.ans; msg = right?'Đúng':`Nghĩa: <b>${esc(q.opts[q.ans])}</b> · ${esc(VOCAB[q.si].w[q.wi].ex)}`; }
     if (q.t==='c4'){ const r=dayBox.querySelector(`input[name="q${i}"]:checked`); right=!!r && +r.value===q.ans; msg = right?'Đúng':`Đáp án theo tài liệu: <b>${esc(q.opts[q.ans])}</b>`; }
     if (q.t==='p4'){ const r=l4Sim(dayBox.querySelector(`[data-p4="${i}"]`).value, q.ans); right = r>=0.8; msg = `${Math.round(r*100)}% khớp · Đáp án theo tài liệu: <b>${esc(q.ans)}</b>`; }
     if (q.t==='m'){ right = dayBox.querySelector(`[data-m="${i}"]`).value===q.ans; msg = right?'Đúng':`Đáp án theo tài liệu: <b>${q.l3!=null?L3NAME[q.ans]:q.ans}</b>`; }
@@ -527,4 +563,29 @@ function sp4Card(i){
   $('sp4Groups').innerHTML = SP4.groups.map(g=>`<details class="pr"><summary>${esc(g.title)}</summary><div class="prbody">${esc(g.text)}</div></details>`).join('');
   $('sp4Odd').innerHTML = SP4.odd.map(o=>`<details class="pr"><summary>${esc(o.title)}</summary><div class="prbody" style="white-space:normal">${o.qa.map(x=>`<div class="spqa"><b>${esc(x.q)}</b><div>${esc(x.a)}</div></div>`).join('')}</div></details>`).join('');
   $('spTabs').onclick = e => { const b=e.target.closest('.chip'); if(!b) return; document.querySelectorAll('#spTabs .chip').forEach(c=>c.classList.toggle('on',c===b)); document.querySelectorAll('[data-sp]').forEach(d=>d.hidden = d.dataset.sp!==b.dataset.p); };
+})();
+
+/* ---------- Từ vựng: phát âm, bảng từ, tab ---------- */
+let VOICE = null;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); VOICE = vs.find(v=>/en-GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+function say(text){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='en-GB'; if(VOICE) u.voice=VOICE; u.rate=.85; speechSynthesis.speak(u); }catch(e){ alert('Trình duyệt này không đọc được tiếng Anh. Hãy thử Chrome hoặc Edge.'); } }
+function vocTable(si, q){
+  const S = VOCAB[si], rows = S.w.filter(w=>!q || (w.en+' '+w.vi+' '+w.ex).toLowerCase().includes(q));
+  return `<div class="small" style="font-weight:700;margin-top:6px">${esc(S.name)}${VOCDAY[si]?` <span class="pill">Ngày ${VOCDAY[si]}</span>`:''}</div><table class="vtab">${rows.map(w=>`<tr><td><button class="spk" data-say="${esc(w.en)}" title="Nghe">🔊</button>${esc(w.en)}</td><td><span class="vm">${esc(w.vi)}</span><div class="vx">${esc(w.ex)}</div></td></tr>`).join('')}</table>`;
+}
+(function vocabTab(){
+  const $ = id => document.getElementById(id);
+  const draw = () => { const q=($('vSearch').value||'').trim().toLowerCase();
+    $('vList').innerHTML = VOCAB.map((S,si)=>{ const t=vocTable(si,q); if (q && !/<tr>/.test(t)) return ''; return `<details class="pr" ${q?'open':''}><summary>${esc(S.name)} <span class="pill">${S.w.length} từ</span>${VOCDAY[si]?` <span class="pill">Ngày ${VOCDAY[si]}</span>`:''}</summary><div class="prbody" style="white-space:normal">${t}</div></details>`; }).join('') || '<p class="muted">Không tìm thấy từ nào.</p>'; };
+  $('vSearch').oninput = draw;
+  $('vHide').onclick = () => $('vList').classList.toggle('hidevm');
+  $('v-vocab').addEventListener('click', e=>{ const s=e.target.closest('[data-say]'); if (s){ e.preventDefault(); say(s.dataset.say); } });
+  $('vStart').onclick = () => {
+    const items = pick(VOCAB.flatMap((S,si)=>S.w.map((_,wi)=>[si,wi])), 10).map(x=>vocQ(x,true));
+    $('vPrac').innerHTML = `<h2>Kiểm tra 10 từ</h2>` + items.map((x,i)=>`<div class="q" data-vq="${i}"><div class="qq">“${esc(x.q)}” nghĩa là gì? <button class="spk" data-say="${esc(x.q)}">🔊</button></div><div class="opts">${x.opts.map((o,k)=>`<label class="opt"><input type="radio" name="vp${i}" value="${k}"><span>${'ABC'[k]}. ${esc(o)}</span></label>`).join('')}</div><div class="fb" data-vf="${i}"></div></div>`).join('') + `<div class="row" style="margin-top:10px"><button class="btn pri" id="vGrade">Nộp bài</button></div>`;
+    $('vGrade').onclick = () => { let ok=0; items.forEach((x,i)=>{ const r=document.querySelector(`input[name="vp${i}"]:checked`), good=!!r && +r.value===x.ans; if(good) ok++; document.querySelector(`[data-vq="${i}"]`).className='q '+(good?'good':'bad'); document.querySelector(`[data-vf="${i}"]`).innerHTML = (good?'✓ Đúng · ':'✗ ')+`<b>${esc(x.opts[x.ans])}</b> · ${esc(VOCAB[x.si].w[x.wi].ex)}`; }); $('vGrade').textContent=`${ok}/10 đúng`; if (ok>=8 && typeof confetti==='function') confetti(); };
+    $('vPrac').scrollIntoView({behavior:'smooth'});
+  };
+  draw();
 })();
