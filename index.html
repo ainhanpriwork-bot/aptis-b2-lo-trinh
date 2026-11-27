@@ -270,6 +270,7 @@ footer{font-weight:600}
 .vtab .vx{color:var(--muted);font-size:13px}
 .hidevm .vm{filter:blur(6px)}
 .spk{border:2px solid var(--outline);background:var(--accent);border-radius:999px;cursor:pointer;padding:0 6px;font-size:12px;line-height:20px;margin-right:4px}
+.spk-box{margin-top:6px}
 /* pháo giấy khi đạt bài test */
 .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:999;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
@@ -322,11 +323,11 @@ footer{font-weight:600}
   <h2>Mỗi ngày học gồm gì?</h2>
   <div class="grid g5">
     <div class="card"><span class="pill"><i class="dot bg-lis"></i>Listening Part 1</span><h3 style="margin-top:8px">Ngân hàng đề</h3><div class="small muted">Tuần 1–8 học dần các câu mới, tuần 9–12 ôn lại ngẫu nhiên.</div></div>
-    <div class="card"><span class="pill"><i class="dot bg-lis"></i>Nghe / <i class="dot bg-read"></i>Đọc</span><h3 style="margin-top:8px">File của cô</h3><div class="small muted">Listening Update, Listening Trọng Điểm và Reading Update, kèm ô tự chấm.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-lis"></i>Nghe / <i class="dot bg-read"></i>Đọc</span><h3 style="margin-top:8px">File của cô</h3><div class="small muted">Listening Update, Listening Trọng Điểm và Reading Update; đối chiếu key trong file.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-speak"></i>Speaking Part 1</span><h3 style="margin-top:8px">17 câu + bài mẫu</h3><div class="small muted">Mỗi ngày 1 câu mới trong 3 tuần đầu, sau đó ôn ngẫu nhiên.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-write"></i>Writing</span><h3 style="margin-top:8px">38 đề, 16 trọng điểm</h3><div class="small muted">Part 1–2 → Part 3 → Part 4 → cả 4 part các đề trọng điểm.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-voc"></i>Từ vựng</span><h3 style="margin-top:8px">25 chủ đề</h3><div class="small muted">Học từ theo chủ đề của đề hôm đó, có phát âm 🔊; ôn từ cũ trong bài test.</div></div>
-    <div class="card"><span class="pill"><i class="dot bg-rev"></i>Cuối mỗi ngày</span><h3 style="margin-top:8px">Bài test</h3><div class="small muted">Câu hỏi lấy từ chính tài liệu. Cần đạt ≥ 80%.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-rev"></i>Cuối mỗi ngày</span><h3 style="margin-top:8px">Bài test</h3><div class="small muted">Máy chấm toàn bộ: Listening, từ vựng theo đáp án; Writing, Speaking theo tiêu chí Aptis. Cần đạt ≥ 80%.</div></div>
   </div>
 </section>
 
@@ -346,7 +347,7 @@ footer{font-weight:600}
 <section class="view" id="v-l1">
   <h1>Listening: ngân hàng đề</h1>
   <h2 style="margin-top:4px">Luyện Part 1 + Part 4 trên trang 17 đề (online)</h2>
-  <p class="lead">Trang <b>Ôn luyện Aptis Listening</b> (tác giả @hoangkien) dùng để luyện <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Trang này chỉ liên kết tới đó, không sao chép nội dung. Trong lộ trình, từ ngày 22 mỗi tuần làm Part 1 + Part 4 của 2 đề. Ghi số câu đúng từng part vào bảng dưới, hoặc vào ô tự chấm trong bài test của ngày đó.</p>
+  <p class="lead">Trang <b>Ôn luyện Aptis Listening</b> (tác giả @hoangkien) dùng để luyện <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Trang này chỉ liên kết tới đó, không sao chép nội dung. Trong lộ trình, từ ngày 22 mỗi tuần làm Part 1 + Part 4 của 2 đề. Trang online tự chấm điểm, hãy xem lại câu sai ngay trên trang đó.</p>
   <div class="card"><div class="row" style="justify-content:space-between"><a class="btn pri" href="https://hoangkienaptispro.netlify.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Mở trang 17 đề ↗</a><span class="small muted" id="webStat"></span></div>
   <div class="tablewrap" id="webList" style="margin-top:10px"></div></div>
   <h2 style="margin-top:4px">Part 1 (câu 1–13)</h2>
@@ -1692,12 +1693,12 @@ const DAYS = [];
     if (!D.mock) D.s.push(['lis', fresh.length?15:25, `<b>Ôn Listening Part 1–4</b>: bài test có câu cũ của cả 4 part (${fresh.length?'6':'15'} câu Part 1, 1 chủ đề Part 2, 1 chủ đề Part 3, 2 topic Part 4), câu từng sai được ưu tiên.`]);
     // File của cô: Listening 4 part + Reading 4 part mỗi ngày
     if (D.mock){
-      D.s.push(['lis',40,'<b>THI THỬ Listening</b>: làm đủ 4 part trong <b>file Trọng Điểm</b>. Ghi số câu đúng vào ô tự chấm.']);
+      D.s.push(['lis',40,'<b>THI THỬ Listening</b>: làm đủ 4 part trong <b>file Trọng Điểm</b>. Đối chiếu đáp án (key) trong file và xem lại câu sai.']);
       D.s.push(['read',35,`<b>THI THỬ Reading</b>: làm đủ 4 part trong <b>file Reading Update</b>. ${READNOTE}`]);
       D.files = [['Listening file Trọng Điểm (4 part)',0],['Reading Update (4 part)',0]];
     } else {
       const file = (w>=4 && k%2===1) ? 'file Listening Trọng Điểm' : 'file Listening Update';
-      const st = ['lis',35,`Làm <b>Listening Part 1–4</b> trong ${file}. Ghi số câu đúng vào ô tự chấm ở bài test.`]; st.lisfile = true; D.s.push(st);
+      const st = ['lis',35,`Làm <b>Listening Part 1–4</b> trong ${file}. Đối chiếu đáp án (key) trong file và xem lại câu sai.`]; st.lisfile = true; D.s.push(st);
       D.s.push(['read',35,`Làm <b>Reading Part 1–4</b> trong file Reading Update. Ghi chú trong tài liệu: ${READNOTE}`]);
       const lf = [`Listening Part 1–4 · ${file}`, 0]; lf.lis = true;
       D.files = [lf, ['Reading Part 1 · file Reading Update',0], ['Reading Part 2 · file Reading Update',0], ['Reading Part 3 · file Reading Update',0], ['Reading Part 4 · file Reading Update',0]];
@@ -1736,7 +1737,7 @@ const webLink = txt => `<a href="${WEB}" target="_blank" rel="noopener noreferre
 const WEBDAY = {};
 STUDY.filter(n=>n>=22 && (dowOf(n)===0||dowOf(n)===4) && !MOCK.has(n)).slice(0, WEBSETS.length).forEach((n,k)=>{
   WEBDAY[k+1] = n; const D = DAYS[n]; D.web = k+1;
-  D.s.splice(1, 0, ['lis',25,`<b>Listening Part 1 + Part 4 · Aptis Đề ${k+1}</b>: mở ${webLink('trang Ôn luyện Aptis Listening')}, chọn “Aptis Đề ${k+1}”, chỉ làm <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Ghi số câu đúng từng part vào ô tự chấm ở bài test.`]);
+  D.s.splice(1, 0, ['lis',25,`<b>Listening Part 1 + Part 4 · Aptis Đề ${k+1}</b>: mở ${webLink('trang Ôn luyện Aptis Listening')}, chọn “Aptis Đề ${k+1}”, chỉ làm <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Trang online tự chấm điểm, hãy xem lại các câu sai ngay trên trang đó.`]);
   D.s = D.s.filter(x=>!x.lisfile); D.files = D.files.filter(f=>!f.lis);
   D.t += ` · Đề online ${k+1}`;
 });
@@ -1787,15 +1788,15 @@ function l1Q(i, fresh){ const [q,opts,ans]=LIS1[i]; return {t:'c', q, opts, ans,
 function l1Pick(pool, k){ const wrong=shuffle(pool.filter(i=>l1w[i])), rest=shuffle(pool.filter(i=>!l1w[i])); return wrong.slice(0,Math.ceil(k/2)).concat(rest).concat(wrong.slice(Math.ceil(k/2))).slice(0,k); }
 function wrItems(wr){
   const P = partsOf(wr.p), out = [], ctx = k => P[k] || wr.p.body.slice(0,900);
-  const add = (key, k) => { const [min,max,lbl]=WREQ[key]; out.push({t:'w', q:`<b>${esc(wr.p.title)} · ${lbl}</b>`, ctx:ctx(k), min, max}); };
+  const add = (key, k) => { const [min,max,lbl]=WREQ[key]; out.push({t:'w', wp:key, q:`<b>${esc(wr.p.title)} · ${lbl}</b>`, ctx:ctx(k), min, max}); };
   if (wr.part==='12'||wr.part==='full'){ add(1,1); add(2,2); }
   if (wr.part==='3'||wr.part==='full') add(3,3);
   if (wr.part==='4'||wr.part==='full'){ add(41,4); add(42,4); }
   return out;
 }
-const spQ = k => ({t:'r', q:SPEAK1[k].q, sec:30, sp:k});
-const sp23Q = (part, i, fresh) => { const T = part===2 ? SP2[i] : SP3[i]; return {t:'r', tag:`Speaking Part ${part} · ${T.title}${T.key?' ★':''}${fresh?'':' · ôn lại'}`, q:'Nói lần lượt từng câu, mỗi câu 45 giây:', qs:T.qa.map(x=>x.q), img:T.img, sec:45*Math.max(1,T.qa.length)}; };
-const sp4Q = (i, fresh) => { const it = SP4ITEMS[i]; const qs = it.kind==='o' ? SP4.odd[it.i].qa.map(x=>x.q) : []; return {t:'r', tag:`Speaking Part 4 · ${it.title}${fresh?'':' · ôn lại'}`, q: it.kind==='o' ? 'Chuẩn bị 1 phút, rồi nói 2 phút cho 3 câu hỏi:' : 'Chuẩn bị 1 phút, rồi nói 2 phút kể chuyện theo bài gộp đề, dùng TEMPLATE B1 trong tab Nói.', qs, sec:120}; };
+const spQ = k => ({t:'r', part:1, q:SPEAK1[k].q, sec:30, sp:k});
+const sp23Q = (part, i, fresh) => { const T = part===2 ? SP2[i] : SP3[i]; return {t:'r', part, tag:`Speaking Part ${part} · ${T.title}${T.key?' ★':''}${fresh?'':' · ôn lại'}`, q:'Nói lần lượt từng câu, mỗi câu 45 giây:', qs:T.qa.map(x=>x.q), img:T.img, sec:45*Math.max(1,T.qa.length)}; };
+const sp4Q = (i, fresh) => { const it = SP4ITEMS[i]; const qs = it.kind==='o' ? SP4.odd[it.i].qa.map(x=>x.q) : []; return {t:'r', part:4, prep:60, tag:`Speaking Part 4 · ${it.title}${fresh?'':' · ôn lại'}`, q: it.kind==='o' ? 'Chuẩn bị 1 phút, rồi nói 2 phút cho 3 câu hỏi:' : 'Chuẩn bị 1 phút, rồi nói 2 phút kể chuyện theo bài gộp đề, dùng TEMPLATE B1 trong tab Nói.', qs, sec:120}; };
 const l2Learned = n => STUDY.filter(d=>d<=n && DAYS[d].l2!==undefined).map(d=>DAYS[d].l2);
 const l2Items = (k, fresh) => LIS2[k].q.map(([s,a])=>({t:'m', q:s, ans:a, l2:k, fresh}));
 const l3Learned = n => STUDY.filter(d=>d<=n && DAYS[d].l3!==undefined).map(d=>DAYS[d].l3);
@@ -1841,8 +1842,8 @@ function buildQuiz(n){
   else pick(spLearned(n), D.mock?4:2).forEach(k=>out.push(spQ(k)));
   if (D.sp2.length+D.sp3.length+D.sp4.length){ D.sp2.forEach(i=>out.push(sp23Q(2,i,true))); D.sp3.forEach(i=>out.push(sp23Q(3,i,true))); D.sp4.forEach(i=>out.push(sp4Q(i,true))); }
   else { const a=spxLearned(SP2NEW,SP2ORD,n), b=spxLearned(SP3NEW,SP3ORD,n), c=spxLearned(SP4NEW,null,n); if(a.length) out.push(sp23Q(2,pick(a,1)[0])); if(b.length) out.push(sp23Q(3,pick(b,1)[0])); if(c.length) out.push(sp4Q(pick(c,1)[0])); }
-  if (D.web){ const P=WEBPART(D.web); out.push({t:'s', q:`Aptis Đề ${D.web} · Listening Part 1 (câu 1–13)`, max:P.p1, key:webKey(D.web,'p1')}); out.push({t:'s', q:`Aptis Đề ${D.web} · Listening Part 4 (câu 16–17)`, max:P.p4, key:webKey(D.web,'p4')}); }
-  D.files.forEach(([label,max])=>out.push({t:'s', q:label, max}));
+  if (false && D.web){ const P=WEBPART(D.web); out.push({t:'s', q:`Aptis Đề ${D.web} · Listening Part 1 (câu 1–13)`, max:P.p1, key:webKey(D.web,'p1')}); out.push({t:'s', q:`Aptis Đề ${D.web} · Listening Part 4 (câu 16–17)`, max:P.p4, key:webKey(D.web,'p4')}); }
+
   return out;
 }
 
@@ -1964,7 +1965,7 @@ function renderDay(){
   ${(D.sp4||[]).map(i=>`${H(`Speaking Part 4 hôm nay · ${esc(SP4ITEMS[i].title)}`)}<div class="card">${sp4Card(i)}</div>`).join('')}
   ${D.sp!==undefined ? `${H(`Speaking Part 1 hôm nay · câu ${D.sp+1}`)}<div class="card"><div class="qq">${esc(SPEAK1[D.sp].q)}</div><div class="small muted" style="margin:6px 0">Bài mẫu trong tài liệu “Speaking Part 1 – Real Tests”:</div><div class="tpl">${SPEAK1[D.sp].a ? esc(SPEAK1[D.sp].a) : "Tài liệu chưa có bài mẫu cho câu này."}</div></div>` : ''}
   ${H('Bài kiểm tra cuối ngày')}
-  <p class="muted small" style="margin-top:-6px">${QZ.length} câu: Listening Part 1 (chọn đáp án đúng theo tài liệu), Listening Part 2 (chọn người A–D), Listening Part 3 (chọn Man / Woman / Both), Listening Part 4 (trắc nghiệm), Từ vựng (chọn nghĩa đúng), Writing (đạt khi đủ số chữ đề yêu cầu), Speaking (bấm giờ 30 giây, nói to rồi tự xác nhận), ô tự chấm cho file của cô (không tính điểm). “Làm lại” sẽ đổi các câu ôn ngẫu nhiên.${quiz[n]?` Điểm cao nhất: <b>${Math.round(quiz[n].best*100)}%</b>.`:''}</p>
+  <p class="muted small" style="margin-top:-6px">${QZ.length} câu, máy chấm toàn bộ: Listening và từ vựng chấm theo đáp án; Writing và Speaking chấm theo tiêu chí Aptis (hoàn thành yêu cầu, ngữ pháp, từ vựng, liên kết, độ trôi chảy) và cho điểm ước lượng theo thang từng part. Speaking cần micro; trên Chrome/Edge máy còn chuyển giọng nói thành chữ để chấm nội dung (âm thanh do dịch vụ nhận dạng giọng nói của trình duyệt xử lý). “Làm lại” sẽ đổi các câu ôn ngẫu nhiên.${quiz[n]?` Điểm cao nhất: <b>${Math.round(quiz[n].best*100)}%</b>.`:''}</p>
   <div id="quizBox">${QZ.map(qHTML).join('')}</div>
   <div class="card result" id="qRes" style="display:none"></div>
   <div class="row" style="margin-top:14px"><button class="btn pri" id="qSubmit">Nộp bài & chấm điểm</button><button class="btn" id="qRetry">Làm lại</button></div>`;
@@ -1982,11 +1983,11 @@ function qHTML(q,i){
   if (q.t==='p4') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 4 · đáp án ${q.j+1}${q.fresh?'':' · ôn lại'}</span></div><div class="qq">Topic: ${esc(q.q)} · gõ lại đáp án thứ ${q.j+1}</div><input class="full" data-p4="${i}" autocomplete="off" spellcheck="false"><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='m' && q.l3!=null) return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 3 · ${esc(LIS3[q.l3].topic)}${q.fresh?'':' · ôn lại'}</span></div><div class="row" style="justify-content:space-between"><div class="qq">${esc(q.q)}</div><select data-m="${i}" style="width:110px"><option value="">–</option><option value="M">Man</option><option value="W">Woman</option><option value="B">Both</option></select></div><div class="fb" data-fb="${i}"></div></div>`;
   if (q.t==='m') return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">Listening Part 2 · ${esc(LIS2[q.l2].topic)}${q.fresh?'':' · ôn lại'}</span></div><div class="row" style="justify-content:space-between"><div class="qq">Ai là người có quan điểm: ${esc(q.q)}</div><select data-m="${i}" style="width:90px"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="fb" data-fb="${i}"></div></div>`;
-  const tag = q.t==='c' ?`Listening Part 1 · ${esc(L1LABEL(q.lis))}${q.fresh?'':' · ôn lại'}` : q.t==='w' ? 'Writing' : q.t==='r' && q.tag ? esc(q.tag) : q.t==='r' ? `Speaking Part 1 · câu ${q.sp+1}` : 'Tự chấm file của cô';
+  const tag = q.t==='c' ?`Listening Part 1 · ${esc(L1LABEL(q.lis))}${q.fresh?'':' · ôn lại'}` : q.t==='w' ? 'Writing' : q.t==='r' && q.tag ? esc(q.tag) : q.t==='r' ? `Speaking Part 1 · câu ${q.sp+1}` : '';
   let body='';
   if (q.t==='c') body = `<div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}"><span>${'ABC'[k]}. ${esc(o)}</span></label>`).join('')}</div>`;
-  if (q.t==='w'){ const wk=`${CUR}:${i}:${q.min}`; body = `<div class="qq">${q.q}</div><div class="tpl ctx">${esc(q.ctx)}</div><textarea data-w="${i}" data-wk="${wk}" data-min="${q.min}" data-max="${q.max}" placeholder="Viết ở đây… (bản nháp tự lưu)"></textarea><div class="small"><b data-wc="${i}">0</b> từ · yêu cầu ${q.min}–${q.max} từ</div>`; }
-  if (q.t==='r') body = `${q.img&&q.img.length?`<div class="spimgs">${q.img.map(s=>`<img src="${s}" alt="Ảnh đề" loading="lazy">`).join('')}</div>`:''}<div class="qq">${esc(q.q)}</div>${q.qs&&q.qs.length?`<ol class="small">${q.qs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}<div class="row"><button class="btn sm" data-rt="${i}" data-sec="${q.sec}">⏱ Bắt đầu nói (${q.sec}s)</button><span class="timer sm" data-rd="${i}">${mmss(q.sec)}</span><button class="btn sm" data-rec="${i}">🎙 Ghi âm</button><span data-au="${i}"></span></div><label class="opt"><input type="checkbox" data-rc="${i}"><span>Tôi đã nói đủ thời gian (${mmss(q.sec)})</span></label>`;
+  if (q.t==='w'){ const wk=`${CUR}:${i}:${q.min}`; body = `<div class="qq">${q.q}</div><div class="tpl ctx">${esc(q.ctx)}</div><textarea data-w="${i}" data-wk="${wk}" data-min="${q.min}" data-max="${q.max}" placeholder="Viết ở đây… (bản nháp tự lưu)"></textarea><div class="small"><b data-wc="${i}">0</b> từ · yêu cầu ${q.min}–${q.max} từ · máy chấm theo tiêu chí Aptis khi nộp bài</div>`; }
+  if (q.t==='r') body = `${q.img&&q.img.length?`<div class="spimgs">${q.img.map(s=>`<img src="${s}" alt="Ảnh đề" loading="lazy">`).join('')}</div>`:''}<div class="qq">${esc(q.q)}</div>${q.qs&&q.qs.length?`<ol class="small">${q.qs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}<div class="spk-box" data-spk="${i}"><button class="btn sm pri" data-spkbtn="${i}">🎙 ${q.prep?'Bắt đầu (1 phút chuẩn bị, rồi nói '+mmss(q.sec)+')':'Bắt đầu nói ('+mmss(q.sec)+')'}</button><div class="spstat small muted" style="margin-top:6px">Bấm nút, nói to vào micro. Hết giờ máy tự dừng và chấm.</div></div>`;
   if (q.t==='s') body = `<div class="qq">Nhập số câu đúng: <b>${esc(q.q)}</b></div><div class="row"><input type="number" class="num" min="0" ${q.max?`max="${q.max}"`:''} data-s="${i}" value="${store.get(q.key||('s:'+CUR+':'+q.q),'')}"> ${q.max?`<span class="muted">/ ${q.max}</span>`:''}</div>`;
   return `<div class="q" data-q="${i}"><div class="qh"><span class="qn">${i+1}</span><span class="pill">${tag}</span></div>${body}<div class="fb" data-fb="${i}"></div></div>`;
 }
@@ -1994,9 +1995,7 @@ function countTA(ta){ const n=(ta.value.trim().match(/[\p{L}\p{N}'’-]+/gu)||[]
 const dayBox = document.getElementById('dayBox');
 dayBox.addEventListener('click', e=>{
   const sy=e.target.closest('[data-say]'); if (sy){ e.preventDefault(); say(sy.dataset.say); return; }
-  const rt=e.target.closest('[data-rt]'); if (rt){ const i=+rt.dataset.rt; let left=+rt.dataset.sec; const d=dayBox.querySelector(`[data-rd="${i}"]`);
-    clearInterval(rt._t); rt.textContent='⏱ Đang nói…'; rt._t=setInterval(()=>{ left--; d.textContent=mmss(Math.max(0,left)); if(left<=0){ clearInterval(rt._t); rt.textContent='⏱ Làm lại'; beep(); } },1000); return; }
-  const rc=e.target.closest('[data-rec]'); if (rc) toggleRec(rc);
+  const sb=e.target.closest('[data-spkbtn]'); if (sb){ startSpeak(+sb.dataset.spkbtn); return; }
 });
 dayBox.addEventListener('input', e=>{ const vi=e.target.dataset && e.target.dataset.l4vi; if (vi!==undefined) store.set('l4vi:'+vi, e.target.value); const ta=e.target.closest('textarea[data-w]'); if(ta){ countTA(ta); store.set('w:'+ta.dataset.wk, ta.value); } });
 dayBox.addEventListener('change', e=>{
@@ -2024,17 +2023,18 @@ function grade(){
     if (q.t==='c4'){ const r=dayBox.querySelector(`input[name="q${i}"]:checked`); right=!!r && +r.value===q.ans; msg = right?'Đúng':`Đáp án theo tài liệu: <b>${esc(q.opts[q.ans])}</b>`; }
     if (q.t==='p4'){ const r=l4Sim(dayBox.querySelector(`[data-p4="${i}"]`).value, q.ans); right = r>=0.8; msg = `${Math.round(r*100)}% khớp · Đáp án theo tài liệu: <b>${esc(q.ans)}</b>`; }
     if (q.t==='m'){ right = dayBox.querySelector(`[data-m="${i}"]`).value===q.ans; msg = right?'Đúng':`Đáp án theo tài liệu: <b>${q.l3!=null?L3NAME[q.ans]:q.ans}</b>`; }
-    if (q.t==='w'){ const n=countTA(dayBox.querySelector(`[data-w="${i}"]`)); right = n>=q.min && n<=q.max; msg = right ? `Đủ số chữ (${n}).` : `${n} từ, đề yêu cầu ${q.min}–${q.max} từ.`; }
-    if (q.t==='r'){ right = dayBox.querySelector(`[data-rc="${i}"]`).checked; msg = right ? 'Đã luyện nói' : 'Hãy nói đủ 30 giây rồi tích xác nhận.'; }
+    let credit = null;
+    if (q.t==='w'){ const ta=dayBox.querySelector(`[data-w="${i}"]`); countTA(ta); const g=gradeWriting(q, ta.value); credit=g.score/g.max; right = credit>=0.6; msg = gradeBox(g,'w'); }
+    if (q.t==='r'){ const g=gradeSpeaking(q, SPK[i]); credit=g.score/g.max; right = credit>=0.6; msg = gradeBox(g,'s'); }
     if (q.t==='s'){ const v=dayBox.querySelector(`[data-s="${i}"]`).value; fb.innerHTML = v==='' ? 'Chưa nhập (không tính điểm).' : `Đã ghi: ${v}${q.max?'/'+q.max:''} câu đúng (không tính điểm).`; return; }
-    tot++; if (right) ok++; card.className='q '+(right?'good':'bad'); fb.innerHTML=(right?'✓ ':'✗ ')+msg;
+    tot++; ok += credit!==null ? credit : (right?1:0); card.className='q '+(right?'good':'bad'); fb.innerHTML=(right?'✓ ':'✗ ')+msg;
   });
   store.set('l1w', l1w);
   const r = tot?ok/tot:0, prev=quiz[CUR];
   quiz[CUR] = {best:Math.max(r, prev?prev.best:0), last:r, total:tot, date:iso(new Date())}; saveQuiz();
   if (r>=PASS && typeof confetti==="function") confetti();
   const res=document.getElementById('qRes'); res.style.display='block'; res.className='card result '+(r>=PASS?'good':'bad');
-  res.innerHTML = `<div class="stat">${ok}/${tot} · ${Math.round(r*100)}%</div><div style="margin-top:6px">${r>=PASS?'🎉 Đạt rồi! Giương buồm sang ngày tiếp theo nào.':`Chưa đạt ${PASS*100}%. Xem lại các câu màu đỏ rồi bấm “Làm lại”.`}</div>${r>=PASS&&CUR<84?`<button class="btn pri" style="margin-top:10px" data-go2="${CUR+1}">Sang ngày ${CUR+1} →</button>`:''}`;
+  res.innerHTML = `<div class="stat">${Math.round(ok*10)/10}/${tot} · ${Math.round(r*100)}%</div><div style="margin-top:6px">${r>=PASS?'🎉 Đạt rồi! Giương buồm sang ngày tiếp theo nào.':`Chưa đạt ${PASS*100}%. Xem lại các câu màu đỏ rồi bấm “Làm lại”.`}</div>${r>=PASS&&CUR<84?`<button class="btn pri" style="margin-top:10px" data-go2="${CUR+1}">Sang ngày ${CUR+1} →</button>`:''}`;
   if (r>=PASS && typeof mascotImg==='function') res.insertAdjacentHTML('afterbegin', `<div style="float:right;margin-left:10px">${mascotImg(['bin','may','song'][CUR%3], 70)}</div>`);
   const g2=res.querySelector('[data-go2]'); if (g2) g2.onclick=()=>openDay(CUR+1);
   res.scrollIntoView({behavior:'smooth',block:'center'});
@@ -2090,14 +2090,9 @@ renderL2();
 /* ---------- tab Listening: 17 đề online ---------- */
 function renderWeb(){
   const box = document.getElementById('webList'); if (!box) return;
-  const st = {p1:[0,0,0], p4:[0,0,0]};   // [đúng, tối đa, số đề]
-  const cell = (k,p,mx) => { const v=store.get(webKey(k,p),''); if(v!==''){ st[p][0]+=+v; st[p][1]+=mx; st[p][2]++; } return `<input type="number" class="num" min="0" ${mx?`max="${mx}"`:''} data-web="${k}" data-p="${p}" value="${v}"> ${mx?`<span class="muted">/ ${mx}</span>`:''}`; };
-  box.innerHTML = `<table><thead><tr><th>Đề</th><th>Ngày trong lộ trình</th><th>Part 1 (câu 1–13)</th><th>Part 4 (câu 16–17)</th></tr></thead><tbody>${WEBSETS.map((m,i)=>{ const k=i+1, P=WEBPART(k);
-    return `<tr><td><b>Aptis Đề ${k}</b>${m!==17?`<div class="small muted">${m} câu</div>`:''}</td><td>${WEBDAY[k]?`<button class="btn sm" data-open="${WEBDAY[k]}">Ngày ${WEBDAY[k]}</button>`:'—'}</td><td>${cell(k,'p1',P.p1)}</td><td>${cell(k,'p4',P.p4)}</td></tr>`; }).join('')}</tbody></table>`;
-  const f = (lbl,[s,mx,c]) => c ? `${lbl}: ${c} đề${mx?` · ${s}/${mx} câu (${Math.round(s/mx*100)}%)`:''}` : `${lbl}: chưa ghi`;
-  document.getElementById('webStat').textContent = f('Part 1', st.p1) + ' · ' + f('Part 4', st.p4);
+  box.innerHTML = `<table><thead><tr><th>Đề</th><th>Số câu</th><th>Ngày trong lộ trình</th></tr></thead><tbody>${WEBSETS.map((m,i)=>`<tr><td><b>Aptis Đề ${i+1}</b></td><td>${m}</td><td>${WEBDAY[i+1]?`<button class="btn sm" data-open="${WEBDAY[i+1]}">Ngày ${WEBDAY[i+1]}</button>`:'—'}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('webStat').textContent = 'Trang online tự chấm điểm từng đề.';
 }
-document.getElementById('webList').addEventListener('change', e=>{ const k=e.target.dataset.web, p=e.target.dataset.p; if(k&&p){ store.set(webKey(k,p), e.target.value); renderWeb(); } });
 document.getElementById('webList').addEventListener('click', e=>{ const b=e.target.closest('[data-open]'); if(b) openDay(+b.dataset.open); });
 renderWeb();
 
@@ -2196,6 +2191,142 @@ function vocTable(si, q){
   };
   draw();
 })();
+
+/* ======================= MÁY CHẤM WRITING & SPEAKING =======================
+   Mô phỏng tiêu chí chấm Aptis: hoàn thành yêu cầu & bám đề, ngữ pháp/chính tả, độ rộng từ vựng,
+   liên kết (từ nối), giọng văn (email), độ trôi chảy (nói). Thang điểm theo part:
+   Writing P1 0–3, P2 0–5, P3 0–5, P4 (mỗi email) 0–6 · Speaking P1–P3 0–5, P4 0–6. Đạt câu khi ≥ 60% điểm tối đa.
+   Đây là điểm ƯỚC LƯỢNG bằng quy tắc tự động, không thay được giám khảo. */
+const G_LINK = ['and','but','because','so','however','although','though','firstly','first of all','secondly','then','finally','besides','moreover','furthermore','in addition','for example','for instance','such as','overall','in conclusion','on the other hand','also','while','whereas','therefore','as a result','in my opinion','i think','i believe','at first','in the end','after that','to be honest','the main reason'];
+const G_STOP = new Set('the a an and or but to of in on at for with is are was were be been being it this that these those you your i me my we our they their he she his her them as by from not do does did have has had will would can could should may might there here what when where who why how which about into than then so very just also if all any some more most such only own same other its'.split(' '));
+const G_ERR = [
+  [/\bi am agree\b/i,'“I am agree” → “I agree”'], [/\bmore (better|worse|easier|bigger|cheaper|faster|happier)\b/i,'“more + so sánh hơn” thừa “more”'],
+  [/\b(he|she|it) (go|have|do|like|want|live|work|play|watch|need|think|make|take)\b/i,'động từ ngôi 3 số ít thiếu -s'],
+  [/\b(can|must|should|will|could|would) to\b/i,'sau động từ khuyết thiếu không dùng “to”'], [/\bpeoples\b/i,'“peoples” → “people”'],
+  [/\bdon't has\b|\bdoesn't has\b|\bdidn't (went|had|saw|did|was)\b/i,'sai trợ động từ'], [/\bvery (like|love|enjoy)\b/i,'“very like” → “really like”'],
+  [/\bmany (money|information|advice|homework|furniture)\b/i,'danh từ không đếm được dùng “much”'], [/\ba (apple|hour|idea|interesting|old|important|amazing|english)\b/i,'“a” trước nguyên âm → “an”'],
+  [/\b(\w+) \1\b/i,'lặp từ liên tiếp'], [/\bi\b(?![’'])/,'“i” phải viết hoa “I”'], [/\bmyself am\b|\bme and my\b/i,'cách dùng đại từ chưa chuẩn']
+];
+const G_B1 = new Set(VOCAB.flatMap(s=>s.w.map(x=>x.en.toLowerCase())).filter(w=>!/\s/.test(w)));
+const gWords = t => (String(t).toLowerCase().match(/[a-z][a-z'’-]*/g)||[]);
+const gSent = t => String(t).split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+function gRelevance(ans, ctx){
+  const key = [...new Set(gWords(ctx).filter(w=>w.length>3 && !G_STOP.has(w)))]; if (!key.length) return 1;
+  const a = gWords(ans); let hit = 0; key.forEach(k=>{ if (a.some(x=>x===k || (k.length>5 && x.startsWith(k.slice(0,5))))) hit++; });
+  return clamp01(hit / Math.min(key.length, 6));
+}
+function gLang(text){
+  const w = gWords(text), n = w.length || 1, s = gSent(text);
+  const caps = s.length ? s.filter(x=>/^[A-Z0-9"“(]/.test(x)).length/s.length : 0;
+  const ends = s.length ? s.filter(x=>/[.!?…]["”)]?$/.test(x)).length/s.length : 0;
+  const errs = []; G_ERR.forEach(([re,m])=>{ if (re.test(text)) errs.push(m); });
+  const accuracy = clamp01(0.45*caps + 0.25*ends + 0.30*(1 - Math.min(1, errs.length*0.25)));
+  const uniq = new Set(w.filter(x=>!G_STOP.has(x))).size, content = w.filter(x=>!G_STOP.has(x)).length || 1;
+  const ttr = uniq/content, longw = w.filter(x=>x.length>=7).length/n, b1 = w.filter(x=>G_B1.has(x)).length;
+  const range = clamp01(0.5*Math.min(1, ttr/0.75) + 0.3*Math.min(1, longw/0.15) + 0.2*Math.min(1, b1/3));
+  const links = G_LINK.filter(l=>(' '+String(text).toLowerCase().replace(/[^a-z' ]/g,' ')+' ').includes(' '+l+' '));
+  return {accuracy, range, links, errs, wc: w.length};
+}
+function gWC(n, min, max){ if (!n) return 0; if (n>=min && n<=max) return 1; if (n<min) return clamp01(n/min); return clamp01(1 - (n-max)/max); }
+function gradeWriting(q, text){
+  const t = String(text||'').trim(), L = gLang(t), wp = q.wp, notes = [];
+  if (!t) return {score:0, max:{1:3,2:5,3:5,41:6,42:6}[wp], notes:['Chưa viết bài.']};
+  let task, coh = Math.min(1, L.links.length/ (wp===42?4:wp===3?3:2)), reg = 1, max;
+  if (wp===1){
+    max = 3; const lines = t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    const okl = lines.slice(0,5).filter(x=>{ const n=gWords(x).length; return n>=1 && n<=5; }).length;
+    notes.push(`${lines.length} câu trả lời, ${okl} câu đúng độ dài 1–5 từ.`);
+    const score = okl>=5?3: okl>=3?2: okl>=1?1:0; return {score, max, notes, L};
+  }
+  const rel = gRelevance(t, q.ctx||'');
+  if (wp===3){
+    const parts = t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    const each = parts.slice(0,3).map(x=>gWC(gWords(x).length, 30, 40));
+    task = clamp01((Math.min(parts.length,3)/3)*0.4 + (each.reduce((a,b)=>a+b,0)/3)*0.3 + rel*0.3);
+    notes.push(`${parts.length} câu trả lời (cần 3, mỗi câu 30–40 từ, xuống dòng giữa các câu).`);
+  } else task = clamp01(gWC(L.wc, q.min, q.max)*0.6 + rel*0.4);
+  if (wp===41 || wp===42){
+    const first = t.split(/\n/)[0], last = t.split(/\n/).filter(Boolean).slice(-2).join(' ');
+    if (wp===42){
+      const g1 = /^\s*dear\s+(sir|madam|manager|mr|mrs|ms|club|members?|the)/i.test(first), g2 = /(yours\s+(faithfully|sincerely)|best\s+regards|kind\s+regards|regards)/i.test(last);
+      const contr = (t.match(/\b\w+['’](m|s|re|ve|ll|d|t)\b/gi)||[]).length, paras = t.split(/\n\s*\n|\n/).filter(x=>x.trim()).length;
+      reg = clamp01((g1?0.3:0) + (g2?0.3:0) + (contr===0?0.25:0) + (paras>=3?0.15:0));
+      if (!g1) notes.push('Thiếu lời chào trang trọng (Dear Sir or Madam / Dear Manager).'); if (!g2) notes.push('Thiếu câu kết trang trọng (Yours faithfully / Best regards).');
+      if (contr) notes.push(`Có ${contr} chỗ viết tắt (I'm, don't…) – email trang trọng nên viết đầy đủ.`); if (paras<3) notes.push('Nên chia ít nhất 3 đoạn.');
+    } else {
+      const g1 = /^\s*(hi|hello|hey|dear)\b/i.test(first), g2 = /(best|love|see you|take care|cheers|bye|talk soon)/i.test(last);
+      reg = clamp01((g1?0.5:0) + (g2?0.5:0)); if (!g1) notes.push('Thiếu lời chào thân mật (Hi …,).'); if (!g2) notes.push('Thiếu câu kết thân mật (Best, / See you soon,).');
+    }
+  }
+  max = wp===2||wp===3 ? 5 : 6;
+  const w = wp===41||wp===42 ? {task:.35, acc:.25, range:.15, coh:.1, reg:.15} : {task:.4, acc:.3, range:.18, coh:.12, reg:0};
+  let total = w.task*task + w.acc*L.accuracy + w.range*L.range + w.coh*coh + w.reg*reg;
+  if (L.wc < q.min*0.5) { total = Math.min(total, 1/max); notes.push(`Bài quá ngắn (${L.wc} từ, yêu cầu ${q.min}–${q.max}).`); }
+  else if (L.wc < q.min || L.wc > q.max) notes.push(`Số chữ ${L.wc}, yêu cầu ${q.min}–${q.max}.`);
+  if (rel < 0.34) notes.push('Bài chưa bám sát đề (ít từ khoá của đề).');
+  L.errs.forEach(e=>notes.push('Lỗi: '+e));
+  return {score: Math.round(total*max), max, notes, L, parts:{task, acc:L.accuracy, range:L.range, coh, reg}};
+}
+const S_TPL = ['to be honest','i would like to talk about','at that time','the main reason','at first','during that experience','besides','although','in the end','i felt','overall','i learned'];
+function gradeSpeaking(q, rec){
+  const max = q.part===4 ? 6 : 5, notes = [];
+  if (!rec || !rec.voiced) return {score:0, max, notes:['Chưa ghi âm câu này.']};
+  const target = q.sec, flu = clamp01(rec.voiced/(target*0.75)) * (rec.longPause>6 ? 0.8 : 1);
+  if (rec.voiced < target*0.5) notes.push(`Thời gian thực sự nói khoảng ${Math.round(rec.voiced)} giây / ${target} giây – cần nói gần đủ thời gian.`);
+  if (rec.longPause>6) notes.push(`Có quãng im lặng dài ${Math.round(rec.longPause)} giây.`);
+  if (!rec.text){
+    notes.push('Trình duyệt không chuyển giọng nói thành chữ được (dùng Chrome hoặc Edge để chấm nội dung), nên chỉ chấm độ trôi chảy, tối đa 60% điểm.');
+    return {score: Math.round(flu*0.6*max), max, notes};
+  }
+  const L = gLang(rec.text), wpm = L.wc/Math.max(1, rec.voiced/60), rel = gRelevance(rec.text, (q.qs||[]).join(' ')+' '+(q.q||''));
+  const pace = clamp01(wpm/90), tpl = q.part===4 ? S_TPL.filter(x=>rec.text.toLowerCase().includes(x)).length : 0;
+  const task = clamp01(rel*0.6 + Math.min(1, L.wc/(target*1.3))*0.4) * (q.part===4 ? (0.7 + 0.3*Math.min(1, tpl/5)) : 1);
+  const lang = clamp01(0.55*L.range + 0.45*(1 - Math.min(1, L.errs.filter(e=>!/viết hoa/.test(e)).length*0.25)));
+  const coh = Math.min(1, L.links.length/(q.part===4?4:2));
+  const total = 0.3*clamp01(flu*0.7 + pace*0.3) + 0.3*task + 0.25*lang + 0.15*coh;
+  notes.push(`Nhận dạng được ${L.wc} từ (~${Math.round(wpm)} từ/phút), ${L.links.length} từ nối.`);
+  if (q.part===4) notes.push(`Dùng ${tpl}/${S_TPL.length} cụm của TEMPLATE B1.`);
+  if (rel < 0.34) notes.push('Câu trả lời chưa bám sát câu hỏi.');
+  L.errs.filter(e=>!/viết hoa/.test(e)).forEach(e=>notes.push('Lỗi: '+e));
+  return {score: Math.round(total*max), max, notes, parts:{flu, task, lang, coh}};
+}
+const pct = x => Math.round(x*100)+'%';
+function gradeBox(r, kind){
+  const P = r.parts ? Object.entries(kind==='w' ? {'Hoàn thành yêu cầu':r.parts.task, 'Ngữ pháp & chính tả':r.parts.acc, 'Từ vựng':r.parts.range, 'Liên kết':r.parts.coh, ...(r.parts.reg!==1&&r.parts.reg!==undefined?{'Giọng văn email':r.parts.reg}:{})} : {'Trôi chảy':r.parts.flu, 'Bám câu hỏi':r.parts.task, 'Ngôn ngữ':r.parts.lang, 'Liên kết':r.parts.coh}).map(([k,v])=>`<span class="pill">${k} ${pct(v)}</span>`).join(' ') : '';
+  return `<b>Điểm ước lượng: ${r.score}/${r.max}</b> ${P}${r.notes.length?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}`;
+}
+
+/* ---------- ghi âm + đo thời gian nói + nhận dạng giọng nói ---------- */
+const SPK = {};   // kết quả ghi âm theo chỉ số câu: {voiced, longPause, text, url}
+let SPK_ON = null;
+async function startSpeak(i){
+  const q = QZ[i], box = dayBox.querySelector(`[data-spk="${i}"]`), stat = box.querySelector('.spstat'), btn = box.querySelector('button');
+  if (SPK_ON){ SPK_ON.stop(); return; }
+  let stream; try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ stat.textContent = 'Không mở được micro. Hãy cho phép trang dùng micro rồi thử lại.'; return; }
+  btn.disabled = true;
+  for (let p = q.prep||0; p > 0; p--){ stat.textContent = `Chuẩn bị: ${p}s`; await new Promise(r=>setTimeout(r,1000)); }
+  btn.disabled = false; btn.textContent = '⏹ Dừng sớm';
+  const ctx = new (window.AudioContext||window.webkitAudioContext)(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+  const buf = new Float32Array(an.fftSize); let voiced = 0, silent = 0, longPause = 0, floor = 0.01, n = 0;
+  const chunks = []; const rec = new MediaRecorder(stream); rec.ondataavailable = e=>chunks.push(e.data); rec.start();
+  let text = ''; const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let sr = null, live = true;
+  if (SR){ try{ sr = new SR(); sr.lang = 'en-US'; sr.continuous = true; sr.interimResults = false; sr.onresult = e=>{ for (let k=e.resultIndex;k<e.results.length;k++) if (e.results[k].isFinal) text += ' ' + e.results[k][0].transcript; }; sr.onend = ()=>{ if (live) try{ sr.start(); }catch(e){} }; sr.start(); }catch(e){ sr = null; } }
+  let left = q.sec;
+  const tick = setInterval(()=>{ an.getFloatTimeDomainData(buf); let s=0; for (const v of buf) s+=v*v; const rms=Math.sqrt(s/buf.length); n++;
+    if (n<=5) floor = Math.max(floor, rms*1.8); if (rms > Math.max(0.015, floor)) { voiced += 0.1; silent = 0; } else { silent += 0.1; longPause = Math.max(longPause, silent); } }, 100);
+  const clock = setInterval(()=>{ left--; stat.textContent = `Đang nói… còn ${mmss(Math.max(0,left))}`; if (left<=0) stop(); }, 1000);
+  function stop(){
+    if (!live) return; live = false; clearInterval(tick); clearInterval(clock); SPK_ON = null;
+    try{ sr && sr.stop(); }catch(e){} rec.stop(); ctx.close(); beep();
+    rec.onstop = ()=>{ stream.getTracks().forEach(t=>t.stop());
+      setTimeout(()=>{ SPK[i] = {voiced, longPause, text:text.trim(), url:URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}))};
+        const r = gradeSpeaking(q, SPK[i]);
+        stat.innerHTML = `<audio controls src="${SPK[i].url}" style="max-width:100%;margin:4px 0"></audio>${SPK[i].text?`<div class="small muted">Máy nghe được: “${esc(SPK[i].text)}”</div>`:''}<div class="small" style="margin-top:4px">${gradeBox(r,'s')}</div>`;
+        btn.textContent = '🎙 Nói lại'; }, 600); };
+  }
+  SPK_ON = {stop};
+}
 
 
 /* ---------- writing practice ---------- */

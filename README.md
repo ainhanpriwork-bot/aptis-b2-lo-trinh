@@ -8,6 +8,7 @@ Mở `index.html` bằng trình duyệt là dùng được, hoặc dùng bản o
 
 ## Nội dung
 - **Lộ trình 84 ngày**: mỗi ngày có kế hoạch học, phần học trong ngày và bài kiểm tra cuối ngày tự chấm (cần đạt ≥ 80%). Ngày 7 mỗi tuần là ôn tập; ngày 73, 76, 80, 83 thi thử.
+- **Máy chấm**: bài test chấm tự động toàn bộ, không có ô tự chấm. Listening và từ vựng chấm theo đáp án; Writing và Speaking chấm theo tiêu chí Aptis (hoàn thành yêu cầu, ngữ pháp & chính tả, từ vựng, liên kết, giọng văn email, độ trôi chảy) ra điểm ước lượng theo thang từng part (Writing P1 0–3, P2–P3 0–5, P4 0–6; Speaking P1–P3 0–5, P4 0–6). Speaking ghi âm qua micro; trên Chrome/Edge máy chuyển giọng nói thành chữ để chấm nội dung. Đây là điểm ước lượng bằng quy tắc tự động, không thay giám khảo.
 - **Listening và Reading mỗi ngày**: ngày học nào cũng có đủ Listening Part 1–4 (câu mới của hôm đó + câu cũ ôn lại, ưu tiên câu từng sai) và Reading Part 1–4 trong file của cô. Toàn bộ câu Listening mới được học hết trong tuần 1–6; từ tuần 7 chỉ còn ôn.
 - **Listening**
   - Part 1: ngân hàng 216 câu (2 bộ).

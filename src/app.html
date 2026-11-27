@@ -270,6 +270,7 @@ footer{font-weight:600}
 .vtab .vx{color:var(--muted);font-size:13px}
 .hidevm .vm{filter:blur(6px)}
 .spk{border:2px solid var(--outline);background:var(--accent);border-radius:999px;cursor:pointer;padding:0 6px;font-size:12px;line-height:20px;margin-right:4px}
+.spk-box{margin-top:6px}
 /* pháo giấy khi đạt bài test */
 .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:999;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
@@ -322,11 +323,11 @@ footer{font-weight:600}
   <h2>Mỗi ngày học gồm gì?</h2>
   <div class="grid g5">
     <div class="card"><span class="pill"><i class="dot bg-lis"></i>Listening Part 1</span><h3 style="margin-top:8px">Ngân hàng đề</h3><div class="small muted">Tuần 1–8 học dần các câu mới, tuần 9–12 ôn lại ngẫu nhiên.</div></div>
-    <div class="card"><span class="pill"><i class="dot bg-lis"></i>Nghe / <i class="dot bg-read"></i>Đọc</span><h3 style="margin-top:8px">File của cô</h3><div class="small muted">Listening Update, Listening Trọng Điểm và Reading Update, kèm ô tự chấm.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-lis"></i>Nghe / <i class="dot bg-read"></i>Đọc</span><h3 style="margin-top:8px">File của cô</h3><div class="small muted">Listening Update, Listening Trọng Điểm và Reading Update; đối chiếu key trong file.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-speak"></i>Speaking Part 1</span><h3 style="margin-top:8px">17 câu + bài mẫu</h3><div class="small muted">Mỗi ngày 1 câu mới trong 3 tuần đầu, sau đó ôn ngẫu nhiên.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-write"></i>Writing</span><h3 style="margin-top:8px">38 đề, 16 trọng điểm</h3><div class="small muted">Part 1–2 → Part 3 → Part 4 → cả 4 part các đề trọng điểm.</div></div>
     <div class="card"><span class="pill"><i class="dot bg-voc"></i>Từ vựng</span><h3 style="margin-top:8px">25 chủ đề</h3><div class="small muted">Học từ theo chủ đề của đề hôm đó, có phát âm 🔊; ôn từ cũ trong bài test.</div></div>
-    <div class="card"><span class="pill"><i class="dot bg-rev"></i>Cuối mỗi ngày</span><h3 style="margin-top:8px">Bài test</h3><div class="small muted">Câu hỏi lấy từ chính tài liệu. Cần đạt ≥ 80%.</div></div>
+    <div class="card"><span class="pill"><i class="dot bg-rev"></i>Cuối mỗi ngày</span><h3 style="margin-top:8px">Bài test</h3><div class="small muted">Máy chấm toàn bộ: Listening, từ vựng theo đáp án; Writing, Speaking theo tiêu chí Aptis. Cần đạt ≥ 80%.</div></div>
   </div>
 </section>
 
@@ -346,7 +347,7 @@ footer{font-weight:600}
 <section class="view" id="v-l1">
   <h1>Listening: ngân hàng đề</h1>
   <h2 style="margin-top:4px">Luyện Part 1 + Part 4 trên trang 17 đề (online)</h2>
-  <p class="lead">Trang <b>Ôn luyện Aptis Listening</b> (tác giả @hoangkien) dùng để luyện <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Trang này chỉ liên kết tới đó, không sao chép nội dung. Trong lộ trình, từ ngày 22 mỗi tuần làm Part 1 + Part 4 của 2 đề. Ghi số câu đúng từng part vào bảng dưới, hoặc vào ô tự chấm trong bài test của ngày đó.</p>
+  <p class="lead">Trang <b>Ôn luyện Aptis Listening</b> (tác giả @hoangkien) dùng để luyện <b>Part 1 (câu 1–13)</b> và <b>Part 4 (câu 16–17)</b>. Trang này chỉ liên kết tới đó, không sao chép nội dung. Trong lộ trình, từ ngày 22 mỗi tuần làm Part 1 + Part 4 của 2 đề. Trang online tự chấm điểm, hãy xem lại câu sai ngay trên trang đó.</p>
   <div class="card"><div class="row" style="justify-content:space-between"><a class="btn pri" href="https://hoangkienaptispro.netlify.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Mở trang 17 đề ↗</a><span class="small muted" id="webStat"></span></div>
   <div class="tablewrap" id="webList" style="margin-top:10px"></div></div>
   <h2 style="margin-top:4px">Part 1 (câu 1–13)</h2>
