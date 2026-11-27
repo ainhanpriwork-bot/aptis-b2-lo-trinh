@@ -233,7 +233,7 @@ function renderToday(){
   const n = Math.min(84, Math.max(1, tn)), D = DAYS[n];
   if (tn===0){ t.textContent='Sắp bắt đầu'; sub.textContent='Lộ trình chưa tới ngày bắt đầu. Bạn có thể xem trước Ngày 1.'; }
   else if (tn===85){ t.textContent='Bạn đã đi hết 84 ngày'; sub.textContent='Tiếp tục ôn ngân hàng Listening Part 1, Speaking Part 1 và 16 đề Viết trọng điểm tới ngày thi.'; }
-  else { t.textContent=`Ngày ${n}/84 · ${D.t}`; sub.textContent=`Tuần ${weekOf(n)} · ${PHASES[WEEKS[weekOf(n)-1].ph-1].name}. Khoảng ${dayMin(n)+20} phút gồm cả bài test.`; }
+  else { t.textContent=`Ngày ${n}/84 ⛵`; sub.textContent=`${D.t}. Tuần ${weekOf(n)} · ${PHASES[WEEKS[weekOf(n)-1].ph-1].name} · khoảng ${dayMin(n)+20} phút gồm cả bài test.`; }
   const late=[]; for (let k=Math.max(1,n-6); k<n; k++){ if (weekOf(k)!==weekOf(n)) continue; if ((DAYS[k].s.length-stepsDone(k))+(quiz[k]?0:1)>0) late.push(k); }
   box.innerHTML = `<div class="grid g2"><div class="card"><h3>Ngày ${n} · ${wd(dateOfN(n))} ${fmt(dateOfN(n))}</h3><div class="small muted" style="margin-bottom:8px">${esc(D.t)}</div>
       ${D.s.map((x,i)=>`<div class="task ${done[sid(n,i)]?'done':''}"><span><em class="tag-${x[0]}">${TAGN[x[0]]} · ${x[1]}'</em>${x[2]}</span></div>`).join('')}
@@ -370,8 +370,9 @@ function grade(){
   store.set('l1w', l1w);
   const r = tot?ok/tot:0, prev=quiz[CUR];
   quiz[CUR] = {best:Math.max(r, prev?prev.best:0), last:r, total:tot, date:iso(new Date())}; saveQuiz();
+  if (r>=PASS && typeof confetti==="function") confetti();
   const res=document.getElementById('qRes'); res.style.display='block'; res.className='card result '+(r>=PASS?'good':'bad');
-  res.innerHTML = `<div class="stat">${ok}/${tot} · ${Math.round(r*100)}%</div><div style="margin-top:6px">${r>=PASS?'Đạt! Bạn có thể sang ngày tiếp theo.':`Chưa đạt ${PASS*100}%. Xem lại các câu màu đỏ rồi bấm “Làm lại”.`}</div>${r>=PASS&&CUR<84?`<button class="btn pri" style="margin-top:10px" data-go2="${CUR+1}">Sang ngày ${CUR+1} →</button>`:''}`;
+  res.innerHTML = `<div class="stat">${ok}/${tot} · ${Math.round(r*100)}%</div><div style="margin-top:6px">${r>=PASS?'🎉 Đạt rồi! Giương buồm sang ngày tiếp theo nào.':`Chưa đạt ${PASS*100}%. Xem lại các câu màu đỏ rồi bấm “Làm lại”.`}</div>${r>=PASS&&CUR<84?`<button class="btn pri" style="margin-top:10px" data-go2="${CUR+1}">Sang ngày ${CUR+1} →</button>`:''}`;
   const g2=res.querySelector('[data-go2]'); if (g2) g2.onclick=()=>openDay(CUR+1);
   res.scrollIntoView({behavior:'smooth',block:'center'});
   renderPlan(true); renderToday(); renderStats(); renderL1();
